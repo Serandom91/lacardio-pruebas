@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mobile Preview — LaCardio Header</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --lc-brand-primary:     #002D72;
+      --lc-brand-secondary:   #E40046;
+      --lc-text-primary:      #080808;
+      --lc-text-secondary:    #616161;
+      --lc-shadow-header:     0px 9px 20.6px 0px rgba(196, 210, 216, 0.4);
+      --lc-shadow-bottom-nav: 0px 6px 12px 0px rgba(3, 14, 37, 0.35);
+      --lc-font-heading:      'Fira Sans', sans-serif;
+      --lc-font-body:         'Open Sans', sans-serif;
+      --lc-mobile-header-h:   70px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--lc-font-body);
+      background: #f0f2f5;
+      /* prevent body scroll when menu is open */
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    /* ── Preview banner ─────────────────────────────────────── */
+    .preview-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 28px;
+      background: #1e1e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.6);
+      z-index: 9999;
+    }
+
+    .preview-banner__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #E40046;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    /* Offset everything below the banner */
+    body { padding-top: 28px; }
+
+    /* ── MOBILE TOP BAR ─────────────────────────────────────── */
+    .lc-header--mobile {
+      position: fixed;
+      top: 28px; /* below preview banner */
+      left: 0; right: 0;
+      background: #fff;
+      box-shadow: var(--lc-shadow-header);
+      height: var(--lc-mobile-header-h);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 201;
+    }
+
+    .lc-mobile-logo-clinic img  { height: 42px; width: auto; display: block; }
+    .lc-mobile-logo-fundacion img { height: 31px; width: auto; display: block; }
+
+    /* ── PAGE SCROLL AREA ───────────────────────────────────── */
+    .page-content {
+      margin-top: calc(28px + var(--lc-mobile-header-h));
+      padding: 24px 24px 120px; /* 120px bottom = nav bar clearance */
+      min-height: 100vh;
+    }
+
+    /* Simulated content blocks */
+    .page-hero {
+      background: var(--lc-brand-primary);
+      border-radius: 12px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+    .page-hero h1 {
+      font-family: var(--lc-font-heading);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .page-hero p {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: 0.8;
+    }
+    .page-cta {
+      display: block;
+      margin-top: 20px;
+      background: #fff;
+      color: var(--lc-brand-primary);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .page-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #E2E4E8;
+    }
+    .page-card h3 {
+      font-family: var(--lc-font-heading);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--lc-brand-primary);
+      margin-bottom: 6px;
+    }
+    .page-card p {
+      font-size: 13px;
+      color: var(--lc-text-secondary);
+      line-height: 1.6;
+    }
+
+    .page-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+
+    /* ── SLIDE-DOWN MENU ────────────────────────────────────── */
+    .lc-mobile-menu {
+      position: fixed;
+      top: calc(28px + var(--lc-mobile-header-h)); /* banner + header */
+      left: 0; right: 0; bottom: 0;
+      z-index: 200;
+      background: transparent; /* let each section control its own bg */
+      display: flex;
+      flex-direction: column;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .lc-mobile-menu--open {
+      max-height: calc(100vh - 28px - var(--lc-mobile-header-h));
+      overflow-y: auto;
+    }
+
+    .lc-mobile-menu__content {
+      flex: 1;
+      overflow-y: auto;
+      background: #fff; /* white only on the nav area */
+    }
+
+    .lc-mobile-menu__nav { padding: 0 24px; }
+
+    .lc-mobile-menu__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #F0F2F5;
+      text-decoration: none;
+      color: var(--lc-text-primary);
+      font-family: var(--lc-font-body);
+      font-size: 16px;
+    }
+    .lc-mobile-menu__item:first-child { border-top: 1px solid #F0F2F5; }
+    .lc-mobile-menu__item--active { color: var(--lc-brand-primary); font-weight: 600; }
+    .lc-mobile-menu__item svg { flex-shrink: 0; color: #C5C4C1; }
+    .lc-mobile-menu__item--active svg { color: var(--lc-brand-primary); }
+
+    .lc-mobile-menu__secondary {
+      background: #F7F9FC;
+      padding: 0 24px;
+      margin-top: 4px;
+    }
+    .lc-mobile-menu__secondary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #EAEDF2;
+      text-decoration: none;
+      color: var(--lc-text-secondary);
+      font-family: var(--lc-font-body);
+      font-size: 13px;
+    }
+    .lc-mobile-menu__secondary-item:last-child { border-bottom: none; }
+
+    .lc-mobile-menu__actions {
+      background: var(--lc-brand-primary);
+      display: flex;
+      flex-shrink: 0;
+      /* No extra padding — the gap below is handled by __gap */
+    }
+    .lc-mobile-menu__action-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 8px 18px; /* equal top and bottom */
+      text-decoration: none;
+      color: #fff;
+      font-family: var(--lc-font-body);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* 85% black overlay below the nav buttons — page content shows through */
+    .lc-mobile-menu__gap {
+      flex-shrink: 0;
+      height: calc(76px + env(safe-area-inset-bottom, 0px));
+      background: rgba(0, 0, 0, 0.85);
+    }
+    .lc-mobile-menu__action-btn:last-child { border-right: none; }
+    .lc-mobile-menu__action-btn img { width: 24px; height: 24px; display: block; }
+
+    /* ── BOTTOM NAV BAR ─────────────────────────────────────── */
+    .lc-mobile-bottom-nav {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 327px;
+      height: 60px;
+      background: var(--lc-brand-primary);
+      border-radius: 6px;
+      box-shadow: var(--lc-shadow-bottom-nav);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 202;
+      transition: max-width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                  width     0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-radius 0.32s ease;
+    }
+
+    .lc-mobile-bottom-nav__icons {
+      display: flex;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .lc-mobile-bottom-nav__btn {
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      background: none; border: none;
+      cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .lc-mobile-bottom-nav__btn img { width: 24px; height: 24px; display: block; }
+
+    .lc-mobile-bottom-nav__close {
+      display: none;
+      width: 48px; height: 48px;
+      align-items: center; justify-content: center;
+      background: none; border: none;
+      cursor: pointer; padding: 0; color: #fff;
+    }
+    .lc-mobile-bottom-nav__close svg { width: 28px; height: 28px; }
+
+    /* Collapsed state — menu is open */
+    .lc-mobile-bottom-nav--collapsed {
+      max-width: 72px;
+      width: 72px;
+      border-radius: 6px;
+    }
+    .lc-mobile-bottom-nav--collapsed .lc-mobile-bottom-nav__icons { display: none; }
+    .lc-mobile-bottom-nav--collapsed .lc-mobile-bottom-nav__close { display: flex; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Preview banner -->
+  <div class="preview-banner">
+    <span class="preview-banner__dot"></span>
+    LaCardio — Mobile Header Preview
+  </div>
+
+  <!-- ╔═══════════════════════════════════════════════════╗
+       ║  MOBILE TOP BAR                                   ║
+       ╚═══════════════════════════════════════════════════╝ -->
+  <header class="lc-header--mobile">
+    <a href="#" class="lc-mobile-logo-clinic">
+      <img src="../../Logo Clinica.svg" alt="LaCardio" />
+    </a>
+    <a href="#" class="lc-mobile-logo-fundacion">
+      <img src="../../Logo Fundacion.svg" alt="Fundación Cardioinfantil" />
+    </a>
+  </header>
+
+  <!-- Page scroll content -->
+  <div class="page-content">
+    <div class="page-hero">
+      <h1>Hospital de alta complejidad y Cardiología en Bogotá</h1>
+      <p>Transformamos vidas con tecnología de punta. Más de 60 especialidades médicas, unidad de cuidados intensivos y urgencias 24/7.</p>
+      <a href="#" class="page-cta">Agenda tu cita médica</a>
+    </div>
+
+    <p class="page-label">Especialidades destacadas</p>
+
+    <div class="page-card">
+      <h3>Cardiología intervencionista</h3>
+      <p>Procedimientos mínimamente invasivos para el tratamiento de enfermedades del corazón.</p>
+    </div>
+    <div class="page-card">
+      <h3>Cirugía cardiovascular</h3>
+      <p>Centro de referencia nacional en cirugía de corazón abierto y cirugía de grandes vasos.</p>
+    </div>
+    <div class="page-card">
+      <h3>Electrofisiología</h3>
+      <p>Diagnóstico y tratamiento de arritmias cardíacas con tecnología de última generación.</p>
+    </div>
+    <div class="page-card">
+      <h3>Insuficiencia cardíaca</h3>
+      <p>Unidad especializada en el manejo integral de pacientes con falla cardíaca avanzada.</p>
+    </div>
+  </div>
+
+  <!-- ╔═══════════════════════════════════════════════════╗
+       ║  SLIDE-DOWN MENU                                  ║
+       ╚═══════════════════════════════════════════════════╝ -->
+  <div class="lc-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <div class="lc-mobile-menu__content">
+      <nav class="lc-mobile-menu__nav">
+        <a href="#" class="lc-mobile-menu__item lc-mobile-menu__item--active">
+          <span>Pacientes, familiares, cuidadores</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="lc-mobile-menu__item">
+          <span>Servicios y especialidades</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="lc-mobile-menu__item">
+          <span>Profesionales de la salud</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="lc-mobile-menu__item">
+          <span>Docencia e investigación</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="lc-mobile-menu__item">
+          <span>Conoce LaCardio</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </nav>
+
+      <div class="lc-mobile-menu__secondary">
+        <a href="#" class="lc-mobile-menu__secondary-item">
+          <span>Transparencia y acceso a la información</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="lc-mobile-menu__secondary-item">
+          <span>Atención y servicios a la ciudadanía</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#" class="lc-mobile-menu__secondary-item">
+          <span>Participación ciudadana</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="lc-mobile-menu__actions">
+      <a href="#" class="lc-mobile-menu__action-btn">
+        <img src="../../Iconos/Citas.svg" alt="" aria-hidden="true" />
+        Agendar cita
+      </a>
+      <a href="#" class="lc-mobile-menu__action-btn">
+        <img src="../../Iconos/dollar.svg" alt="" aria-hidden="true" />
+        Realizar pagos
+      </a>
+      <a href="#" class="lc-mobile-menu__action-btn">
+        <img src="../../Iconos/whatsapp-outline.svg" alt="" aria-hidden="true" />
+        Contacto
+      </a>
+    </div>
+
+    <!-- Transparent gap — shows page content behind, clears the ✕ button -->
+    <div class="lc-mobile-menu__gap" aria-hidden="true"></div>
+  </div>
+
+  <!-- ╔═══════════════════════════════════════════════════╗
+       ║  BOTTOM NAV BAR                                   ║
+       ╚═══════════════════════════════════════════════════╝ -->
+  <nav class="lc-mobile-bottom-nav" id="bottom-nav" aria-label="Navegación rápida">
+
+    <div class="lc-mobile-bottom-nav__icons">
+      <button class="lc-mobile-bottom-nav__btn" id="menu-btn"
+              aria-label="Abrir menú" aria-expanded="false"
+              aria-controls="mobile-menu">
+        <img src="../../Iconos/Menu.svg" alt="" />
+      </button>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Agendar cita">
+        <img src="../../Iconos/Citas.svg" alt="" />
+      </a>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Realizar pagos">
+        <img src="../../Iconos/dollar.svg" alt="" />
+      </a>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Contacto por WhatsApp">
+        <img src="../../Iconos/whatsapp-outline.svg" alt="" />
+      </a>
+    </div>
+
+    <button class="lc-mobile-bottom-nav__close" id="close-btn" aria-label="Cerrar menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+  </nav>
+
+  <script>
+    const menuBtn   = document.getElementById('menu-btn');
+    const closeBtn  = document.getElementById('close-btn');
+    const menu      = document.getElementById('mobile-menu');
+    const bottomNav = document.getElementById('bottom-nav');
+
+    function openMenu() {
+      menu.classList.add('lc-mobile-menu--open');
+      bottomNav.classList.add('lc-mobile-bottom-nav--collapsed');
+      document.body.classList.add('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      menu.classList.remove('lc-mobile-menu--open');
+      bottomNav.classList.remove('lc-mobile-bottom-nav--collapsed');
+      document.body.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', () => {
+      menu.classList.contains('lc-mobile-menu--open') ? closeMenu() : openMenu();
+    });
+
+    closeBtn.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  </script>
+
+</body>
+</html>
