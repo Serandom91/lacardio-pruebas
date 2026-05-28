@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chequeo Médico Personalizado para Mujeres | LaCardio</title>
+
+  <!-- Fuentes: Fira Sans + Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (solo grid/utilities; estilos propios en styles.css) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================ HEADER (clínica) ============================ -->
+  <!-- Componente de marca portado del Home / Componentes marca. NO editar a mano:
+       cualquier cambio de navegación debe replicarse en el componente fuente. -->
+
+  <!-- Header desktop (≥992px) -->
+  <header class="lc-header--desktop d-none d-lg-block">
+    <div class="lc-topbar">
+      <div class="lc-topbar__links">
+        <a href="#" class="lc-topbar__link lc-topbar__link--active">Transparencia y acceso a la información</a>
+        <a href="#" class="lc-topbar__link">Atención y servicios a la ciudadanía</a>
+        <a href="#" class="lc-topbar__link">Participación ciudadana</a>
+      </div>
+      <div class="lc-topbar__actions">
+        <a href="#" class="lc-topbar__action">
+          Buscar
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="15.65" y2="15.65"/></svg>
+        </a>
+        <a href="#" class="lc-topbar__action">
+          Contáctanos
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="lc-navbar" aria-label="Navegación principal">
+      <div class="lc-navbar__logo"><a href="/"><img src="../Componentes marca/Assets/Logo Clinica.svg" alt="LaCardio"></a></div>
+      <div class="lc-navbar__nav">
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Atención<br>al paciente</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item lc-navbar__item--active">
+          <span class="lc-navbar__item-text">Especialidades<br>y servicios</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Para profesionales<br>médicos</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Investigación<br>y educación</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Conoce<br>LaCardio</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+      <div class="lc-navbar__cta"><a href="#solicitar" class="lc-btn-agendar">Agendar cita</a></div>
+      <div class="lc-navbar__fundacion"><a href="#"><img src="../Componentes marca/Assets/Logo Fundacion.svg" alt="Fundación Cardioinfantil"></a></div>
+    </nav>
+  </header>
+
+  <!-- Header mobile: top bar (<992px) -->
+  <header class="lc-header--mobile d-lg-none">
+    <a href="/" class="lc-mobile-logo-clinic"><img src="../Componentes marca/Assets/Logo Clinica.svg" alt="LaCardio"></a>
+    <a href="#" class="lc-mobile-logo-fundacion"><img src="../Componentes marca/Assets/Logo Fundacion.svg" alt="Fundación Cardioinfantil"></a>
+  </header>
+
+  <!-- Header mobile: menú slide-down -->
+  <div class="lc-mobile-menu d-lg-none" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <div class="lc-mobile-menu__content">
+      <nav class="lc-mobile-menu__nav" aria-label="Navegación principal mobile">
+        <a href="#" class="lc-mobile-menu__item"><span>Pacientes, familiares, cuidadores</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item lc-mobile-menu__item--active"><span>Servicios y especialidades</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item"><span>Profesionales de la salud</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item"><span>Docencia e investigación</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item"><span>Conoce LaCardio</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </nav>
+      <div class="lc-mobile-menu__secondary">
+        <a href="#" class="lc-mobile-menu__secondary-item"><span>Transparencia y acceso a la información</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__secondary-item"><span>Atención y servicios a la ciudadanía</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__secondary-item"><span>Participación ciudadana</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+    </div>
+    <div class="lc-mobile-menu__actions">
+      <a href="#solicitar" class="lc-mobile-menu__action-btn"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/Citas.svg" alt="" aria-hidden="true">Agendar cita</a>
+      <a href="#" class="lc-mobile-menu__action-btn"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/dollar.svg" alt="" aria-hidden="true">Realizar pagos</a>
+      <a href="#" class="lc-mobile-menu__action-btn"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/whatsapp-outline.svg" alt="" aria-hidden="true">Contacto</a>
+    </div>
+    <div class="lc-mobile-menu__gap" aria-hidden="true"></div>
+  </div>
+
+  <!-- Header mobile: bottom nav -->
+  <nav class="lc-mobile-bottom-nav d-lg-none" id="bottom-nav" aria-label="Navegación rápida">
+    <div class="lc-mobile-bottom-nav__icons">
+      <button class="lc-mobile-bottom-nav__btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/Menu.svg" alt=""></button>
+      <a href="#solicitar" class="lc-mobile-bottom-nav__btn" aria-label="Agendar cita"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/Citas.svg" alt=""></a>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Realizar pagos"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/dollar.svg" alt=""></a>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Contacto por WhatsApp"><img src="../Componentes marca/Assets/Icono/Iconos bottom nav bar/whatsapp-outline.svg" alt=""></a>
+    </div>
+    <button class="lc-mobile-bottom-nav__close" id="close-btn" aria-label="Cerrar menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="hero__bg">
+        <picture>
+          <source media="(max-width: 991px)" srcset="assets/images/bg-hero-mobile-2.webp">
+          <img src="assets/images/bg-hero-desktopwebp.webp" alt="">
+        </picture>
+      </div>
+      <!-- Miga de pan: completa en desktop; colapsada ("…") en mobile para no
+           ocupar ancho horizontal. El dev conecta los href reales en WordPress. -->
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/" class="breadcrumb__link">Inicio</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="#" class="breadcrumb__link breadcrumb__link--mid">Chequeo médico personalizado</a>
+        <span class="breadcrumb__ellipsis" aria-hidden="true">…</span>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Chequeo mujeres</span>
+      </nav>
+      <div class="hero__content">
+        <img src="assets/logos/Logo alba.svg" alt="Alba" class="hero__logo">
+        <h1 class="hero__title t-h1">Chequeo Médico <strong>Personalizado para mujeres</strong></h1>
+        <p class="hero__text t-body">Una experiencia de cuidado integral diseñada para comprender tu cuerpo, tu etapa de vida y tus riesgos, con el respaldo médico de LaCardio.</p>
+        <div class="hero__actions">
+          <a href="#solicitar" class="btn-lc btn-lc--primary">Solicitar Chequeo</a>
+          <a href="#ruta" class="btn-lc btn-lc--outline">Conoce más</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MOTIVACIONES ===================== -->
+    <section class="section motivations">
+      <div class="container-lc">
+        <div class="section__head">
+          <p class="section__eyebrow t-subtitle">Escuchamos lo que muchas mujeres piensan, sienten y han postergado.</p>
+          <h2 class="section__title t-h2">Tu cuerpo cambia,<br>tu chequeo también debe hacerlo</h2>
+        </div>
+        <div class="cards-grid">
+          <article class="motiv-card">
+            <h3 class="motiv-card__title t-body" style="font-family:var(--font-display);font-weight:var(--fw-medium)">Quiero hacerme un chequeo completo</h3>
+            <p class="motiv-card__text t-body-sm">Llevas tiempo pensándolo. Hoy es el momento. Diseñamos una ruta integral que responde a lo que tu cuerpo realmente necesita saber hoy.</p>
+          </article>
+          <article class="motiv-card">
+            <h3 class="motiv-card__title t-body" style="font-family:var(--font-display);font-weight:var(--fw-medium)">Tengo síntomas que no quiero normalizar</h3>
+            <p class="motiv-card__text t-body-sm">Agenda presencial o por teleconsulta con nuestros especialistas.</p>
+          </article>
+          <article class="motiv-card">
+            <h3 class="motiv-card__title t-body" style="font-family:var(--font-display);font-weight:var(--fw-medium)">Estoy en una nueva etapa hormonal</h3>
+            <p class="motiv-card__text t-body-sm">Tu cuerpo cambia y muchas cosas que sientes merecen una conversación médica honesta. Partimos de donde estás, no de una lista estándar.</p>
+          </article>
+          <article class="motiv-card">
+            <h3 class="motiv-card__title t-body" style="font-family:var(--font-display);font-weight:var(--fw-medium)">Antecedentes familiares</h3>
+            <p class="motiv-card__text t-body-sm">Agenda presencial o por teleconsulta con nuestros especialistas.</p>
+          </article>
+          <article class="motiv-card">
+            <h3 class="motiv-card__title t-body" style="font-family:var(--font-display);font-weight:var(--fw-medium)">Quiero prevenir, no esperar</h3>
+            <p class="motiv-card__text t-body-sm">Agenda presencial o por teleconsulta con nuestros especialistas.</p>
+          </article>
+          <article class="motiv-card">
+            <h3 class="motiv-card__title t-body" style="font-family:var(--font-display);font-weight:var(--fw-medium)">Necesito que me escuchen</h3>
+            <p class="motiv-card__text t-body-sm">Agenda presencial o por teleconsulta con nuestros especialistas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ETAPAS (tabs) ===================== -->
+    <section class="stages">
+      <div class="stages__head section__head">
+        <p class="section__eyebrow t-subtitle">Tu cuerpo cambia</p>
+        <h2 class="section__title t-h2">Cada etapa merece un cuidado diferente</h2>
+      </div>
+      <div class="stages__main container-lc">
+        <div class="stages__nav" role="tablist" aria-label="Etapas de vida">
+          <button type="button" class="stage-tab stage-tab--active js-stage-tab" data-stage="0" role="tab" aria-selected="true">
+            Mujer joven <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="stage-tab js-stage-tab" data-stage="1" role="tab" aria-selected="false">
+            Etapa reproductiva <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="stage-tab js-stage-tab" data-stage="2" role="tab" aria-selected="false">
+            Transición hormonal <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="stage-tab js-stage-tab" data-stage="3" role="tab" aria-selected="false">
+            Mujer mayor <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="stage-tab js-stage-tab" data-stage="4" role="tab" aria-selected="false">
+            Mujer cuidadora <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="stages__content">
+          <!-- Panel 0 -->
+          <div class="stage-panel stage-panel--active js-stage-panel" data-stage="0" role="tabpanel">
+            <div class="stage-panel__img"><img src="assets/images/img_mujer_joven.webp" alt="Mujer joven"></div>
+            <div class="stage-panel__text">
+              <h3 class="stage-panel__title t-h4">Mujer joven</h3>
+              <p class="stage-panel__desc t-body">Desde tus primeros pasos hacia el cuidado de tu salud. Evaluación ginecológica, orientación preventiva, hábitos y anticoncepción.</p>
+              <div><a href="#solicitar" class="btn-lc btn-lc--outline">Solicitar chequeo</a></div>
+            </div>
+          </div>
+          <!-- Paneles 1-4: contenido de ejemplo; el dev/diseño define el texto definitivo -->
+          <div class="stage-panel js-stage-panel" data-stage="1" role="tabpanel">
+            <div class="stage-panel__img"><picture><source media="(max-width: 991px)" srcset="assets/images/img_etapa-reproductiva-mobile.webp"><img src="assets/images/img_etapa-reproductiva.webp" alt="Etapa reproductiva"></picture></div>
+            <div class="stage-panel__text">
+              <h3 class="stage-panel__title t-h4">Etapa reproductiva</h3>
+              <p class="stage-panel__desc t-body">Acompañamiento en planificación, fertilidad y salud integral durante tu etapa reproductiva.</p>
+              <div><a href="#solicitar" class="btn-lc btn-lc--outline">Solicitar chequeo</a></div>
+            </div>
+          </div>
+          <div class="stage-panel js-stage-panel" data-stage="2" role="tabpanel">
+            <div class="stage-panel__img"><picture><source media="(max-width: 991px)" srcset="assets/images/img_transicion-hormonal-mobile.webp"><img src="assets/images/img_transicion-hormonal.webp" alt="Transición hormonal"></picture></div>
+            <div class="stage-panel__text">
+              <h3 class="stage-panel__title t-h4">Transición hormonal</h3>
+              <p class="stage-panel__desc t-body">Cuidado especializado para acompañar los cambios de la perimenopausia y la menopausia.</p>
+              <div><a href="#solicitar" class="btn-lc btn-lc--outline">Solicitar chequeo</a></div>
+            </div>
+          </div>
+          <div class="stage-panel js-stage-panel" data-stage="3" role="tabpanel">
+            <div class="stage-panel__img"><picture><source media="(max-width: 991px)" srcset="assets/images/img_mayor-mobile.webp"><img src="assets/images/img_mayor.webp" alt="Mujer mayor"></picture></div>
+            <div class="stage-panel__text">
+              <h3 class="stage-panel__title t-h4">Mujer mayor</h3>
+              <p class="stage-panel__desc t-body">Prevención y bienestar para una vida plena, con foco en salud cardiovascular y ósea.</p>
+              <div><a href="#solicitar" class="btn-lc btn-lc--outline">Solicitar chequeo</a></div>
+            </div>
+          </div>
+          <div class="stage-panel js-stage-panel" data-stage="4" role="tabpanel">
+            <div class="stage-panel__img"><picture><source media="(max-width: 991px)" srcset="assets/images/img_cuidadora-mobile.webp"><img src="assets/images/img_cuidadora.webp" alt="Mujer cuidadora"></picture></div>
+            <div class="stage-panel__text">
+              <h3 class="stage-panel__title t-h4">Mujer cuidadora</h3>
+              <p class="stage-panel__desc t-body">Tu salud también importa. Un espacio para cuidarte mientras cuidas a los demás.</p>
+              <div><a href="#solicitar" class="btn-lc btn-lc--outline">Solicitar chequeo</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RUTA MÉDICA ===================== -->
+    <section class="route" id="ruta">
+      <div class="route__inner container-lc">
+        <!-- TODO: imagen propia de la ruta médica; placeholder con foto de etapa -->
+        <div class="route__visual"><img src="assets/images/img-ruta-personalizada.webp" alt="Acompañamiento médico personalizado"></div>
+        <div class="route__body">
+          <p class="route__eyebrow t-subtitle">No es un paquete de exámenes</p>
+          <h2 class="route__title t-h2">Es una ruta médica personalizada</h2>
+          <p class="route__lead t-body">En LaCardio, el chequeo no parte de una lista estándar. Parte de una pregunta: <strong>¿Qué necesita saber esta mujer sobre su salud en este momento de su vida?</strong></p>
+          <div class="route__steps">
+            <div class="route-step">
+              <img class="route-step__icon" src="assets/icons/escuchamos.svg" alt="">
+              <p class="route-step__label"><span>1.</span>Te escuchamos</p>
+            </div>
+            <div class="route-step">
+              <img class="route-step__icon" src="assets/icons/evaluamos.svg" alt="">
+              <p class="route-step__label"><span>2.</span>Evaluamos tus riesgos</p>
+            </div>
+            <div class="route-step">
+              <img class="route-step__icon" src="assets/icons/realizamos.svg" alt="">
+              <p class="route-step__label"><span>3.</span>Realizamos tu chequeo</p>
+            </div>
+            <div class="route-step">
+              <img class="route-step__icon" src="assets/icons/entregamos.svg" alt="">
+              <p class="route-step__label"><span>4.</span>Te entregamos claridad</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ESPECIALIDADES (carrusel) ===================== -->
+    <section class="specialties">
+      <h2 class="specialties__title t-h2">Una mirada integral a tu salud</h2>
+      <div class="specialties__track js-spec-track">
+        <article class="spec-card">
+          <div class="spec-card__img"><img src="assets/images/card-corazon.webp" alt="Corazón"></div>
+          <h3 class="spec-card__title t-h5">Corazón</h3>
+          <p class="spec-card__text t-body">Salud cardiovascular con enfoque diferencial</p>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__img"><img src="assets/images/card-hormonas.webp" alt="Hormonas y ciclos"></div>
+          <h3 class="spec-card__title t-h5">Hormonas y ciclos</h3>
+          <p class="spec-card__text t-body">Entendemos los cambios que muchas veces no se normalizan</p>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__img"><img src="assets/images/card-metabolismo.webp" alt="Metabolismo"></div>
+          <h3 class="spec-card__title t-h5">Metabolismo</h3>
+          <p class="spec-card__text t-body">Identificamos riesgos para prevenir a tiempo</p>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__img"><img src="assets/images/card-ginecologia.webp" alt="Ginecología"></div>
+          <h3 class="spec-card__title t-h5">Ginecología</h3>
+          <p class="spec-card__text t-body">Cuidado íntimo, reproductivo y preventivo</p>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__img"><img src="assets/images/card-prevencion.webp" alt="Prevención"></div>
+          <h3 class="spec-card__title t-h5">Prevención</h3>
+          <p class="spec-card__text t-body">Medicina preventiva con respaldo y evidencia</p>
+        </article>
+        <article class="spec-card">
+          <div class="spec-card__img"><img src="assets/images/card-bienestar.webp" alt="Bienestar integral"></div>
+          <h3 class="spec-card__title t-h5">Bienestar integral</h3>
+          <p class="spec-card__text t-body">Físico, mental y emocional</p>
+        </article>
+      </div>
+      <div class="specialties__controls">
+        <button class="spec-arrow js-spec-prev" type="button" aria-label="Especialidad anterior">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="specialties__dots js-spec-dots" aria-hidden="true">
+          <button class="spec-dot spec-dot--active" type="button"></button>
+          <button class="spec-dot" type="button"></button>
+        </div>
+        <button class="spec-arrow js-spec-next" type="button" aria-label="Siguiente especialidad">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== INFORMACIÓN CONFIABLE (hub de contenido) ===================== -->
+    <!-- Copy de marcador: el equipo conecta estas tarjetas al CMS / blog de WordPress.
+         Reemplazar card-noticia.png por la imagen real de cada artículo. -->
+    <section class="content-hub">
+      <div class="container-lc">
+        <div class="content-hub__head">
+          <div class="content-hub__head-text">
+            <p class="content-hub__eyebrow t-subtitle">Contenido para ti</p>
+            <h2 class="content-hub__title t-h2">Información confiable para cuidar tu salud</h2>
+          </div>
+          <a href="#" class="content-hub__all">Ver todo el contenido
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:20px;height:20px"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="content-hub__row">
+          <!-- Artículo destacado -->
+          <article class="content-hub__main">
+            <a class="news-card news-card--featured" href="#">
+              <div class="news-card__img"><img src="assets/images/card-noticia.webp" alt=""></div>
+              <div class="news-card__body">
+                <span class="news-card__tag">Salud mujer</span>
+                <h3 class="news-card__title">¡En LaCardio, la innovación llegó para quedarse!</h3>
+                <p class="news-card__excerpt t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p class="news-card__meta">30 noviembre 2025 · 8 min de lectura</p>
+                <span class="news-card__link">Leer noticia
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Artículos secundarios -->
+          <div class="content-hub__side">
+            <article>
+              <a class="news-card news-card--compact" href="#">
+                <div class="news-card__body">
+                  <span class="news-card__tag">Salud mujer</span>
+                  <h3 class="news-card__title">Explora la vanguardia de la Perfusión</h3>
+                  <p class="news-card__excerpt t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
+                  <span class="news-card__link">Leer noticia
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a class="news-card news-card--compact" href="#">
+                <div class="news-card__body">
+                  <span class="news-card__tag">Salud mujer</span>
+                  <h3 class="news-card__title">LaCardio realiza su segundo implante de válvula pulmonar</h3>
+                  <p class="news-card__excerpt t-body-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</p>
+                  <span class="news-card__link">Leer noticia
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="final-cta" id="solicitar">
+      <div class="final-cta__body">
+        <div>
+          <h2 class="final-cta__title t-h2">Tu salud no debería esperar a que algo duela</h2>
+          <p class="final-cta__text t-body">Agenda tu chequeo médico personalizado para mujeres y empieza a cuidar tu cuerpo con información, prevención y acompañamiento médico.</p>
+        </div>
+        <div class="final-cta__actions">
+          <a href="#" class="btn-lc btn-lc--on-accent">Solicitar chequeo</a>
+          <a href="#" class="btn-lc btn-lc--ghost-white">Más información</a>
+        </div>
+      </div>
+      <div class="final-cta__visual"><img src="assets/images/img-banner-solicitar.webp" alt="Mujeres de distintas edades"></div>
+    </section>
+
+    <!-- ===================== TU SALUD, ACOMPAÑADA (comunidades) ===================== -->
+    <!-- Copy de marcador. El formulario de newsletter es maqueta: el dev lo conecta
+         al gestor de suscripciones (Mailchimp / WP). Ver gancho en scripts.js. -->
+    <section class="community">
+      <div class="container-lc">
+        <div class="community__inner">
+          <div class="community__visual"><img src="assets/images/img-comunidades.webp" alt="Comunidad de mujeres LaCardio"></div>
+          <div class="community__body">
+            <h2 class="community__title t-h2">Tu salud, acompañada</h2>
+            <p class="community__subtitle">Conoce nuestra comunidad</p>
+            <p class="community__lead t-body">Un espacio creado para que las mujeres aprendan, se acompañen y se cuiden juntas. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+            <div class="community__features">
+              <div class="community-feature">
+                <img class="community-feature__icon" src="assets/icons/webinars.svg" alt="">
+                <div>
+                  <p class="community-feature__name">Webinars y charlas</p>
+                  <p class="community-feature__desc">Con especialistas</p>
+                </div>
+              </div>
+              <div class="community-feature">
+                <img class="community-feature__icon" src="assets/icons/encuentros.svg" alt="">
+                <div>
+                  <p class="community-feature__name">Encuentros</p>
+                  <p class="community-feature__desc">Cercanos y reales</p>
+                </div>
+              </div>
+              <div class="community-feature">
+                <img class="community-feature__icon" src="assets/icons/historias.svg" alt="">
+                <div>
+                  <p class="community-feature__name">Historias de mujeres</p>
+                  <p class="community-feature__desc">Como tú</p>
+                </div>
+              </div>
+              <div class="community-feature">
+                <img class="community-feature__icon" src="assets/icons/contenido.svg" alt="">
+                <div>
+                  <p class="community-feature__name">Tips y bienestar</p>
+                  <p class="community-feature__desc">Para tu día a día</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="community__newsletter">
+              <p class="community__newsletter-label">Suscríbete a nuestro newsletter</p>
+              <form class="community__form js-newsletter" novalidate>
+                <label class="community__field-label" for="newsletter-email">Correo electrónico</label>
+                <div class="community__field-row">
+                  <input class="community__input" type="email" id="newsletter-email" name="email" placeholder="Escribe tu dirección de correo" required>
+                  <button type="submit" class="btn-lc btn-lc--primary">Enviar
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:20px;height:20px;margin-left:6px"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <p class="community__disclaimer">Recibe contenido relevante, tips para tu bienestar y novedades de la comunidad directo a tu correo.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER (clínica) ============================ -->
+  <!-- Componente de marca portado del Home. Mantener sincronizado con el componente fuente. -->
+  <footer class="lc-footer" id="footer" aria-label="Pie de página">
+
+    <!-- Parte 1: Contacto -->
+    <div class="lc-footer__top">
+      <div class="lc-footer__top-inner">
+        <div class="lc-footer__contact-col">
+          <img src="../Componentes marca/Assets/Icono/pointer-footer.svg" alt="" aria-hidden="true" class="lc-footer__contact-icon">
+          <div class="lc-footer__contact-body">
+            <h3 class="lc-footer__contact-title">Visítanos</h3>
+            <div class="lc-footer__contact-items">
+              <p><strong>Sede principal:</strong><br>LaCardio, Calle 163A # 13B-60</p>
+              <p><strong>Sede ambulatorio:</strong><br>LaCardio 102, Av. Carrera 19 # 102-31</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc-footer__contact-col">
+          <img src="../Componentes marca/Assets/Icono/mail-footer.svg" alt="" aria-hidden="true" class="lc-footer__contact-icon">
+          <div class="lc-footer__contact-body">
+            <h3 class="lc-footer__contact-title">Escríbenos</h3>
+            <div class="lc-footer__contact-items">
+              <p><strong>PQRS:</strong><br><a href="mailto:fciquejas@lacardio.org" class="lc-footer__contact-link">fciquejas@lacardio.org</a></p>
+              <p><strong>Solicitud de historia clínica:</strong><br><a href="mailto:resultados@lacardio.org" class="lc-footer__contact-link">resultados@lacardio.org</a></p>
+              <p><strong>Notificaciones judiciales:</strong><br><a href="mailto:notificacionesjudiciales@lacardio.org" class="lc-footer__contact-link">notificacionesjudiciales@lacardio.org</a></p>
+              <p><strong>Radicación de factura electrónica:</strong><br><a href="mailto:recepcionfacturaelectronica@lacardio.org" class="lc-footer__contact-link">recepcionfacturaelectronica@lacardio.org</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="lc-footer__contact-col">
+          <img src="../Componentes marca/Assets/Icono/telefono-footer.svg" alt="" aria-hidden="true" class="lc-footer__contact-icon">
+          <div class="lc-footer__contact-body">
+            <h3 class="lc-footer__contact-title">Comunícate con nosotros</h3>
+            <div class="lc-footer__contact-items">
+              <p><strong>Teléfono:</strong><br><a href="tel:+5716014824445" class="lc-footer__contact-link">601 482 4445</a></p>
+              <p><strong>Línea gratuita nacional:</strong><br><a href="tel:018000128818" class="lc-footer__contact-link">01 8000 128 818</a></p>
+              <p><strong>WhatsApp:</strong><br><a href="https://wa.me/573173727840" class="lc-footer__contact-link">+601 3173727840</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Parte 2: Navegación -->
+    <div class="lc-footer__dark">
+      <div class="lc-footer__dark-inner">
+        <nav class="lc-footer__nav-col" aria-labelledby="fnav-pacientes">
+          <h4 class="lc-footer__nav-heading" id="fnav-pacientes">Pacientes</h4>
+          <ul class="lc-footer__nav-list">
+            <li><a href="#">Resultados e Historia clínica</a></li>
+            <li><a href="#">Directorio médico</a></li>
+            <li><a href="#">PQRS Pacientes</a></li>
+            <li><a href="#">Ubicación de instalaciones</a></li>
+            <li><a href="#">Derechos y deberes</a></li>
+            <li><a href="#">Pagos en línea</a></li>
+          </ul>
+        </nav>
+        <nav class="lc-footer__nav-col" aria-labelledby="fnav-funcionarios">
+          <h4 class="lc-footer__nav-heading" id="fnav-funcionarios">Funcionarios</h4>
+          <ul class="lc-footer__nav-list">
+            <li><a href="#">Intranet</a></li>
+            <li><a href="#">Correo institucional</a></li>
+            <li><a href="#">Sistema de gestión Almera</a></li>
+            <li><a href="#">Línea de integridad</a></li>
+          </ul>
+        </nav>
+        <nav class="lc-footer__nav-col" aria-labelledby="fnav-nosotros">
+          <h4 class="lc-footer__nav-heading" id="fnav-nosotros">Sobre nosotros</h4>
+          <ul class="lc-footer__nav-list">
+            <li><a href="#">Filosofía corporativa</a></li>
+            <li><a href="#">Convenios de atención</a></li>
+            <li><a href="#">Nuestro modelo</a></li>
+            <li><a href="#">Gobierno corporativo</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Fundación Cardio Infantil</a></li>
+          </ul>
+        </nav>
+        <div class="lc-footer__social-col">
+          <div>
+            <h4 class="lc-footer__nav-heading">Síguenos</h4>
+            <div class="lc-footer__social-icons">
+              <a href="#" class="lc-footer__social-link" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><img src="../Componentes marca/Assets/RRSS/X.svg" alt="X" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="../Componentes marca/Assets/RRSS/Facebook.svg" alt="Facebook" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img src="../Componentes marca/Assets/RRSS/Youtube.svg" alt="YouTube" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="../Componentes marca/Assets/RRSS/Instagram.svg" alt="Instagram" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="../Componentes marca/Assets/RRSS/Linkedin.svg" alt="LinkedIn" width="36" height="36"></a>
+            </div>
+          </div>
+          <img src="../Componentes marca/Assets/logo-vigilado.png" alt="Vigilado Supersalud" class="lc-footer__vigilado">
+        </div>
+      </div>
+    </div>
+
+    <!-- Parte 3: Copyright -->
+    <div class="lc-footer__copyright">
+      <p>Copyright © 2026 - Todos los derechos, Fundación Cardioinfantil Instituto de Cardiología, Calle 163A # 13B - 60 Bogotá, Colombia</p>
+    </div>
+
+  </footer><!-- /lc-footer -->
+
+  <!-- jQuery (WordPress lo incluye por defecto) + scripts propios -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
