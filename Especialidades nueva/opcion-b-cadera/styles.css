@@ -1,0 +1,811 @@
+/* =========================================================================
+   LaCardio · Plantilla Especialidad — OPCIÓN B (Cirugía de cadera)
+   Implementa el diseño de Figma "Especialidades 2026" (nodo 1:105).
+   Tokens y componentes de marca (header/footer) idénticos al resto del sitio.
+   Fuentes: Fira Sans (display) + Open Sans (texto). Cargar en <head>.
+   ========================================================================= */
+
+/* =========================================================================
+   0) TOKENS DE MARCA (--lc-*) — usados por HEADER y FOOTER compartidos
+   ========================================================================= */
+:root {
+  --lc-brand-primary:        #002D72;
+  --lc-brand-primary-hover:  #00245C;
+  --lc-brand-primary-active: #001B45;
+  --lc-brand-secondary:      #E40046;
+
+  --lc-text-primary:   #080808;
+  --lc-text-secondary: #616161;
+  --lc-text-on-brand:  #ffffff;
+
+  --lc-bg-page:    #F4F3F0;
+  --lc-bg-surface: #ffffff;
+  --lc-bg-topbar:  #EEF5FF;
+
+  --lc-border-default: #C5C4C1;
+
+  --lc-shadow-header:     0px 9px 20.6px 0px rgba(196, 210, 216, 0.4);
+  --lc-shadow-bottom-nav: 0px 6px 12px 0px rgba(3, 14, 37, 0.35);
+  --lc-shadow-btn:        0 4px 14px rgba(0, 45, 114, 0.40);
+
+  --lc-font-heading: 'Fira Sans', sans-serif;
+  --lc-font-body:    'Open Sans', sans-serif;
+
+  --lc-size-h5: 24px; --lc-size-body: 18px; --lc-size-body-sm: 14px;
+  --lc-size-caption: 12px; --lc-size-eyebrow: 14px; --lc-size-btn-lg: 18px;
+  --lc-lh-h5: 32px; --lc-lh-body: 24px; --lc-lh-body-sm: 20px;
+
+  --lc-radius-md: 8px;
+  --lc-mobile-header-h: 70px;
+  --lc-topbar-h: 36px;
+  --lc-navbar-h: 90px;
+}
+
+/* =========================================================================
+   1) PRIMITIVES + 2) SEMANTIC + 3) COMPONENT TOKENS
+   ========================================================================= */
+:root {
+  --color-royal-blue: #002D72;
+  --color-jordy-blue: #AACCFF;
+  --color-blue-50:    #E5EBF6;   /* texto secundario sobre azul (diff cards, etc.) */
+  --color-blue-100:   #C3D0EA;   /* subtítulos/eyebrows sobre azul */
+  --color-blue-200:   #94A9DB;   /* texto principal del diferenciador */
+  --color-blue-card-bg: rgba(54, 91, 187, 0.25); /* fondo de las cards traslúcidas del diff */
+  --color-red-500:    #E40046;
+  --color-black:      #080808;
+  --color-white:      #FFFFFF;
+  --color-gray-1:     #616161;
+  --color-gray-2:     #C9C9C9;
+  --color-ink-700:    #474644;   /* text/secondary del Figma */
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+
+  --font-display: 'Fira Sans', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+
+  --fs-caption: 12px; --fs-sm: 14px; --fs-body: 18px;
+  --fs-h5: 24px; --fs-h4: 32px; --fs-h3: 36px; --fs-h2: 40px; --fs-h1: 46px;
+
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  --shadow-header: 0px 9px 20.6px rgba(196, 210, 216, 0.4);
+  /* Sombra de tarjetas info (Por qué elegir) — tomada del Figma */
+  --shadow-info: 0px 15px 16.1px 0px rgba(135,145,162,0.06),
+                 0px 13px 20.5px -6px rgba(135,145,162,0),
+                 0px 45px 45px -19px rgba(135,145,162,0.18);
+  /* Sombra de tarjetas de servicio (imagen + título) */
+  --shadow-svc: 0px 12px 6px rgba(211, 211, 211, 0.35);
+
+  --brand-primary:   var(--color-royal-blue);
+  --brand-accent:    var(--color-red-500);
+  --text-primary:    var(--color-black);
+  --text-secondary:  var(--color-ink-700);
+  --text-muted:      var(--color-gray-1);
+  --text-on-primary: var(--color-white);
+  --surface:         var(--color-white);
+  --surface-soft:    var(--color-blue-50);
+  --border-subtle:   var(--color-gray-2);
+  --border-default:  #C5C4C1;             /* border/default del Figma */
+
+  --btn-primary-bg:   var(--brand-accent);
+  --btn-primary-text: var(--color-white);
+  --btn-radius:  var(--radius-sm);
+  --btn-pad-y:   var(--space-4);
+  --btn-pad-x:   30px;
+
+  /* Ancho máximo del contenido (igual que el footer · 1200px en diseño 1440).
+     El padding lateral es 120px hasta 1440px y, en pantallas más anchas,
+     crece para mantener el contenido centrado a 1200px (fondos a sangre).
+     Mismo efecto que el inner-wrapper del footer, sin envolver cada sección. */
+  --page-pad-x: max(120px, calc((100% - 1200px) / 2));
+}
+
+/* =========================================================================
+   BASE / RESET
+   ========================================================================= */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+body { padding-top: var(--lc-mobile-header-h); }
+@media (min-width: 992px) { body { padding-top: 0; } }
+
+/* =========================================================================
+   BOTONES (personalizados — NO usar .btn de Bootstrap)
+   ========================================================================= */
+.btn-lc {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-body);
+  line-height: 24px; letter-spacing: -0.36px; padding: var(--btn-pad-y) var(--btn-pad-x);
+  border-radius: var(--btn-radius); border: 1px solid transparent; cursor: pointer;
+  transition: filter .2s ease, background .2s ease, color .2s ease;
+}
+.btn-lc:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.btn-lc--primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+.btn-lc--primary:hover { filter: brightness(0.92); }
+.btn-lc--ghost-white { background: transparent; color: #fff; border-color: #fff; }
+.btn-lc--ghost-white:hover { background: #fff; color: var(--brand-primary); }
+
+/* =========================================================================
+   HEADER — componente de marca (clínica). Portado del Home.
+   ========================================================================= */
+.lc-header--desktop { position: sticky; top: 0; z-index: 100; }
+.lc-topbar { background: var(--lc-bg-topbar); padding: 0 60px; display: flex; align-items: flex-start; justify-content: space-between; }
+.lc-topbar__links { display: flex; gap: 30px; align-items: flex-start; }
+.lc-topbar__link { font-family: var(--lc-font-body); font-size: 12px; color: var(--lc-brand-primary); text-decoration: none; padding: 9px 0; letter-spacing: 0.06px; white-space: nowrap; border-bottom: 2px solid transparent; transition: border-color 0.15s; }
+.lc-topbar__link:hover { color: var(--lc-brand-primary); border-bottom-color: var(--lc-brand-primary); }
+.lc-topbar__link--active { font-weight: 600; border-bottom-color: var(--lc-brand-primary); }
+.lc-topbar__actions { display: flex; gap: 30px; align-items: center; padding: 9px 0; }
+.lc-topbar__action { font-family: var(--lc-font-body); font-size: 12px; color: var(--lc-text-secondary); text-decoration: none; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: color 0.15s; }
+.lc-topbar__action:hover { color: var(--lc-brand-primary); }
+.lc-navbar { background: var(--lc-bg-surface); box-shadow: var(--lc-shadow-header); padding: 0 61px; display: flex; align-items: flex-end; gap: 36px; height: var(--lc-navbar-h); }
+.lc-navbar__logo { padding-bottom: 18px; flex-shrink: 0; }
+.lc-navbar__logo img { height: 42px; width: auto; display: block; }
+.lc-navbar__nav { display: flex; gap: 36px; align-items: flex-end; flex: 1; }
+.lc-navbar__item { display: flex; gap: 8px; align-items: center; padding-bottom: 24px; text-decoration: none; cursor: pointer; border-bottom: 2px solid transparent; color: var(--lc-text-primary); transition: border-color 0.15s, color 0.15s; }
+.lc-navbar__item:hover { color: var(--lc-brand-primary); border-bottom-color: rgba(0, 45, 114, 0.2); }
+.lc-navbar__item--active { color: var(--lc-brand-primary); border-bottom-color: var(--lc-brand-primary); }
+.lc-navbar__item-text { font-family: var(--lc-font-body); font-size: 14px; line-height: 20px; letter-spacing: 0.21px; white-space: nowrap; color: inherit; }
+.lc-navbar__chevron { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
+.lc-navbar__cta { padding-bottom: 18px; flex-shrink: 0; }
+.lc-btn-agendar { display: inline-flex; align-items: center; justify-content: center; background: var(--lc-bg-surface); border: 1px solid var(--lc-brand-primary); border-radius: var(--lc-radius-md); height: 42px; padding: 0 16px; font-family: var(--lc-font-body); font-size: var(--lc-size-btn-lg); font-weight: 700; color: var(--lc-brand-primary); text-decoration: none; letter-spacing: -0.36px; white-space: nowrap; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease; }
+.lc-btn-agendar:hover { background: var(--lc-brand-primary); color: #fff; box-shadow: var(--lc-shadow-btn); }
+.lc-btn-agendar:active { transform: scale(0.96) translateY(1px); box-shadow: 0 2px 6px rgba(0, 45, 114, 0.25); }
+.lc-navbar__fundacion { padding-bottom: 18px; flex-shrink: 0; }
+.lc-navbar__fundacion img { height: 42px; width: auto; display: block; }
+
+.lc-header--mobile { position: fixed; top: 0; left: 0; right: 0; background: var(--lc-bg-surface); box-shadow: var(--lc-shadow-header); height: var(--lc-mobile-header-h); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; z-index: 201; }
+.lc-mobile-logo-clinic img { height: 42px; width: auto; display: block; }
+.lc-mobile-logo-fundacion img { height: 31px; width: auto; display: block; }
+.lc-mobile-menu { position: fixed; top: var(--lc-mobile-header-h); left: 0; right: 0; bottom: 0; z-index: 200; max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+.lc-mobile-menu--open { max-height: calc(100vh - var(--lc-mobile-header-h)); overflow-y: auto; }
+.lc-mobile-menu__content { flex: 1; overflow-y: auto; background: var(--lc-bg-surface); }
+.lc-mobile-menu__nav { padding: 0 24px; }
+.lc-mobile-menu__item { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid #F0F2F5; text-decoration: none; color: var(--lc-text-primary); font-family: var(--lc-font-body); font-size: 16px; font-weight: 400; transition: color 0.15s; }
+.lc-mobile-menu__item:first-child { border-top: 1px solid #F0F2F5; }
+.lc-mobile-menu__item:hover { color: var(--lc-brand-primary); }
+.lc-mobile-menu__item--active { color: var(--lc-brand-primary); font-weight: 600; }
+.lc-mobile-menu__item svg { flex-shrink: 0; color: var(--lc-border-default); transition: color 0.15s; }
+.lc-mobile-menu__item:hover svg, .lc-mobile-menu__item--active svg { color: var(--lc-brand-primary); }
+.lc-mobile-menu__secondary { background: #F7F9FC; padding: 0 24px; margin-top: 4px; }
+.lc-mobile-menu__secondary-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #EAEDF2; text-decoration: none; color: var(--lc-text-secondary); font-family: var(--lc-font-body); font-size: 13px; transition: color 0.15s; }
+.lc-mobile-menu__secondary-item:last-child { border-bottom: none; }
+.lc-mobile-menu__secondary-item:hover { color: var(--lc-brand-primary); }
+.lc-mobile-menu__actions { background: var(--lc-brand-primary); display: flex; flex-shrink: 0; }
+.lc-mobile-menu__action-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px 8px; text-decoration: none; color: #fff; font-family: var(--lc-font-body); font-size: 12px; font-weight: 600; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.15); background: none; border-top: none; border-bottom: none; border-left: none; cursor: pointer; transition: background 0.15s; }
+.lc-mobile-menu__action-btn:last-child { border-right: none; }
+.lc-mobile-menu__action-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.lc-mobile-menu__action-btn img { width: 24px; height: 24px; display: block; }
+.lc-mobile-menu__gap { flex-shrink: 0; height: calc(76px + env(safe-area-inset-bottom, 0px)); background: rgba(0, 0, 0, 0.85); }
+body.lc-menu-open { overflow: hidden; }
+.lc-mobile-bottom-nav { position: fixed; bottom: max(16px, env(safe-area-inset-bottom, 16px)); left: 50%; transform: translateX(-50%); width: calc(100% - 48px); height: 60px; background: var(--lc-brand-primary); border-radius: var(--lc-radius-md); box-shadow: var(--lc-shadow-bottom-nav); display: flex; align-items: center; justify-content: center; z-index: 202; transition: max-width 0.32s cubic-bezier(0.4, 0, 0.2, 1), width 0.32s cubic-bezier(0.4, 0, 0.2, 1); }
+.lc-mobile-bottom-nav__icons { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 32px; }
+.lc-mobile-bottom-nav__btn { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; padding: 0; flex-shrink: 0; transition: opacity 0.15s; }
+.lc-mobile-bottom-nav__btn:hover { opacity: 0.75; }
+.lc-mobile-bottom-nav__btn img { width: 24px; height: 24px; display: block; }
+.lc-mobile-bottom-nav__close { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; padding: 0; color: #fff; transition: opacity 0.15s; }
+.lc-mobile-bottom-nav__close:hover { opacity: 0.75; }
+.lc-mobile-bottom-nav__close svg { width: 28px; height: 28px; }
+.lc-mobile-bottom-nav--collapsed { max-width: 72px; width: 72px; }
+.lc-mobile-bottom-nav--collapsed .lc-mobile-bottom-nav__icons { display: none; }
+.lc-mobile-bottom-nav--collapsed .lc-mobile-bottom-nav__close { display: flex; }
+
+/* =========================================================================
+   HERO — texto sobre fondo de marca + imagen a sangre completa de fondo
+   Diseño: Figma node 1:145 — HERO
+   La imagen va limpia (sin degradé baked-in); el fade hacia el panel azul
+   se construye con un linear-gradient via pseudo-elemento, así sirve para
+   cualquier foto que el cliente suministre sin postprocesarla.
+   Altura: 100% del viewport menos el header sticky (126 desktop · 70 mobile).
+   ========================================================================= */
+.hero {
+  position: relative;
+  background: var(--brand-primary);
+  color: #fff;
+  overflow: hidden;
+  display: flex; align-items: center;
+}
+
+/* Wrappers de la imagen. En desktop son transparentes (display:contents) para
+   que la <img> se posicione absolute respecto a .hero como hasta ahora.
+   En mobile, .hero__media genera caja y aloja el degradé inferior (::after). */
+.hero__media, .hero__pic { display: contents; }
+
+/* Imagen de fondo a sangre completa (sin fade en el archivo). */
+.hero__bg {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: right center;
+}
+
+/* Botón principal del hero: texto largo en desktop, corto en mobile. */
+.hero__btn-short { display: none; }
+
+/* Degradé que funde la imagen con el panel azul, totalmente desde el lado
+   izq y transparente en el centro/der. Reutilizable para cualquier foto.
+   z-index 1 para que pinte ENCIMA de la imagen (.hero__bg está en z 0). */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(
+    to right,
+    var(--brand-primary) 0%,
+    var(--brand-primary) 35%,
+    rgba(0, 45, 114, 0.85) 45%,
+    rgba(0, 45, 114, 0.4) 60%,
+    rgba(0, 45, 114, 0) 80%
+  );
+  pointer-events: none;
+}
+
+/* Breadcrumb absoluto en el cuadrante izq del hero, sin opacidades */
+.breadcrumb {
+  /* Alineado al contenedor centrado: conserva el inset de 59px respecto al
+     contenido del panel (120 - 59 = 61px en diseño 1440). */
+  position: absolute; top: 12px; left: calc(var(--page-pad-x) - 59px); z-index: 3;
+  display: flex; align-items: center; gap: 2px;
+  font-family: var(--font-body); font-size: 12px; line-height: 18px;
+  letter-spacing: 0.06px; color: #fff;
+}
+.breadcrumb__link { color: #fff; }
+.breadcrumb__link:hover { text-decoration: underline; }
+.breadcrumb__current { color: #fff; font-weight: 700; }
+.breadcrumb__sep, .breadcrumb__ellipsis { display: none; }
+
+/* Panel izquierdo · Container 1:146 del Figma
+   gap-24 entre Content / Buttons / Differentiator
+   padding: pl-120 pr-36 py-96
+   z-index 2 para quedar ENCIMA del gradiente (.hero::before está en z 1). */
+.hero__panel {
+  position: relative; z-index: 2;
+  flex: 0 0 auto;
+  width: 58.4%;
+  /* En diseño 1440: pad-izq 120 + contenido 685 + pad-der 36 = 841px.
+     Con --page-pad-x el borde izq del contenido se alinea al contenedor
+     centrado de 1200px en pantallas anchas, manteniendo el ancho de contenido. */
+  max-width: calc(var(--page-pad-x) + 721px);
+  padding: 96px 36px 96px var(--page-pad-x);
+  display: flex; flex-direction: column; justify-content: center; gap: 24px;
+}
+
+/* Content Container · 43:59 del Figma
+   gap-12 entre title-block y lead, pr-101 propio (no afecta a botones/diff) */
+.hero__content {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 12px; padding-right: 101px;
+}
+/* Title Container · gap-8 entre eyebrow y h1 */
+.hero__title-block {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hero__eyebrow {
+  font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular);
+  line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase;
+  color: var(--color-blue-100);
+}
+.hero__title {
+  font-family: var(--font-display); font-size: var(--fs-h1); font-weight: var(--fw-regular);
+  line-height: 56px; letter-spacing: 0; color: #fff;
+}
+.hero__lead {
+  font-family: var(--font-body); font-size: 18px; font-weight: var(--fw-regular);
+  line-height: 24px; letter-spacing: 0.27px; color: #fff;
+}
+.hero__lead strong { font-weight: 700; letter-spacing: -0.36px; }
+
+/* Button Container · gap-16; ancho natural según botones; va entre contenido y diff */
+.hero__actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+/* Differentiator Container · gap-20 entre subtítulo y row de cards.
+   Sin border-left ni padding-left: ahora es el subtítulo + 2 cards traslúcidas. */
+.hero__diff {
+  display: flex; flex-direction: column; align-items: stretch; gap: 20px;
+}
+.hero__diff-eyebrow {
+  font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular);
+  line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase;
+  color: var(--color-blue-100);
+  white-space: nowrap;
+}
+.hero__diff-row {
+  display: flex; gap: 36px; align-items: stretch;
+}
+.hero-diff-card {
+  background: var(--color-blue-card-bg);
+  border-radius: var(--radius-lg);
+  padding: 12px 20px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  width: 273px; flex: 0 0 273px;
+}
+.hero-diff-card--years {
+  width: auto; flex: 1 0 0; min-width: 0;
+}
+.hero-diff-card__pre {
+  font-family: var(--font-body); font-weight: 700; font-size: 18px;
+  line-height: 24px; letter-spacing: -0.36px;
+  color: var(--color-blue-200);
+}
+.hero-diff-card__num {
+  font-family: var(--font-display); font-weight: var(--fw-medium); font-size: 32px;
+  line-height: 41px; letter-spacing: -0.32px;
+  color: var(--color-blue-200);
+}
+.hero-diff-card__text {
+  font-family: var(--font-body); font-weight: 400; font-size: 14px;
+  line-height: 20px; letter-spacing: 0.21px;
+  color: var(--color-blue-50);
+}
+
+/* Hero a 100vh menos el header sticky en desktop */
+@media (min-width: 992px) {
+  .hero { min-height: calc(100vh - 126px); }
+}
+
+/* =========================================================================
+   POR QUÉ ELEGIR A LACARDIO — 4 info cards centradas, fondo blue-50
+   Diseño: Figma node 6:1245
+   ========================================================================= */
+.why {
+  background: var(--color-blue-50);
+  padding: 48px var(--page-pad-x) 64px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.why__head { text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.why__eyebrow { font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular); line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase; color: var(--text-secondary); }
+.why__title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium); line-height: 52px; letter-spacing: -0.4px; color: var(--text-primary); }
+.why__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 36px; }
+.info-card {
+  background: #fff; border-radius: var(--radius-sm);
+  padding: 16px 18px; box-shadow: var(--shadow-info);
+  display: flex; flex-direction: column; gap: 4px;
+  overflow: clip;
+}
+.info-card__num { font-family: var(--font-display); font-size: 36px; font-weight: var(--fw-medium); line-height: 44px; letter-spacing: -0.36px; color: var(--brand-primary); }
+.info-card__text { font-family: var(--font-body); font-size: 14px; font-weight: var(--fw-regular); line-height: 20px; letter-spacing: 0.21px; color: var(--text-secondary); }
+
+/* =========================================================================
+   SERVICIOS Y PROCEDIMIENTOS — 6 cards con imagen 3x2, gradient blue→white
+   Diseño: Figma node 16:84
+   ========================================================================= */
+.services {
+  background: linear-gradient(to bottom, var(--color-blue-50) 0%, var(--color-blue-50) 50%, var(--color-white) 91.4%);
+  padding: 0 var(--page-pad-x) 64px;
+  display: flex; flex-direction: column; gap: 32px;
+}
+.services__head { text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.services__eyebrow { font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular); line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase; color: var(--text-secondary); }
+.services__title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium); line-height: 52px; letter-spacing: -0.4px; color: var(--text-primary); }
+.services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 36px; }
+.svc-card { display: flex; flex-direction: column; gap: 12px; }
+.svc-card__img {
+  width: 100%; aspect-ratio: 376 / 204;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  filter: drop-shadow(var(--shadow-svc));
+}
+.svc-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.svc-card__title { font-family: var(--font-display); font-size: var(--fs-h5); font-weight: var(--fw-medium); line-height: 32px; letter-spacing: -0.24px; color: var(--brand-primary); }
+.svc-card__text  { font-family: var(--font-body); font-size: 18px; font-weight: var(--fw-regular); line-height: 24px; letter-spacing: 0.27px; color: var(--text-muted); }
+
+/* =========================================================================
+   PROCESO PASO A PASO — 5 cards sobre fondo navy
+   Diseño: Figma node 17:266
+   Las cards comparten el azul de marca con la sección; lo que las define
+   son DOS sombras: una highlight superior-izq y una drop oscura inferior.
+   ========================================================================= */
+.flow {
+  background: var(--brand-primary);
+  padding: 64px 0 80px;
+  display: flex; flex-direction: column; align-items: center; gap: 42px;
+}
+.flow__head {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  text-align: center; width: 100%;
+}
+.flow__eyebrow {
+  font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular);
+  line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase;
+  color: var(--color-blue-100);
+}
+.flow__title {
+  font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium);
+  line-height: 52px; letter-spacing: -0.4px; color: #fff;
+}
+.flow__track {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 20px; row-gap: 24px;
+  width: 100%; padding: 0 var(--page-pad-x);
+}
+/* Step card — bg = section bg; las sombras hacen el "card".
+   La sombra interior superior-izq simula una luz; la sombra inferior, profundidad.
+   Sin overflow clip para permitir que el popover del step 1 salga del card. */
+.step {
+  position: relative;
+  background: var(--brand-primary);
+  border-radius: 6px;
+  padding: 12px 24px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow:
+    -6px -6px 16.5px 3px rgba(59, 96, 151, 0.29),
+    0px 26px 26.9px -2px rgba(0, 19, 48, 0.41);
+}
+/* El step que contiene popover se eleva sobre el resto para que el popover
+   no quede tapado por la sombra interior del card siguiente. */
+.step--has-popover { z-index: 2; }
+.step__tag {
+  align-self: flex-start;
+  height: 24px;
+  padding: 3px 12px;
+  border: 1px solid var(--color-blue-200);
+  border-radius: 3px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-body); font-size: 12px; font-weight: var(--fw-regular);
+  line-height: 18px; letter-spacing: 0.06px; text-transform: uppercase;
+  color: var(--color-blue-200);
+}
+.step__title {
+  font-family: var(--font-display); font-size: 24px; font-weight: var(--fw-medium);
+  line-height: 32px; letter-spacing: -0.24px;
+  color: var(--color-blue-100);
+}
+.step__text {
+  font-family: var(--font-body); font-size: 14px; font-weight: var(--fw-regular);
+  line-height: 20px; letter-spacing: 0.21px;
+  color: #fff;
+}
+/* El "link" del step 1 es un <button> para abrir el popover, pero se ve como
+   un enlace de texto subrayado dentro de la oración. */
+.step__link {
+  background: none; border: 0; padding: 0;
+  font: inherit; color: #fff; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.step__link:hover { color: var(--color-blue-100); }
+.step__link:focus-visible { outline: 2px solid var(--color-blue-100); outline-offset: 2px; border-radius: 2px; }
+
+/* Step 1 — fila de texto + icono "i" */
+.step__text-row {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+}
+.step__text-row .step__text { flex: 1; }
+.step__info {
+  background: none; border: 0; padding: 0;
+  width: 24px; height: 24px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.step__info svg { width: 100%; height: 100%; display: block; }
+.step__info:focus-visible { outline: 2px solid var(--color-blue-100); outline-offset: 2px; border-radius: 50%; }
+
+/* =========================================================================
+   POPOVER DEL STEP 1 — canales de agendamiento
+   Diseño: Figma node 32:157 — popover-step-1
+   Activación: hover sobre el step__text-row o click en el link/icono.
+   ========================================================================= */
+.step-popover {
+  position: absolute;
+  /* Centro vertical del popover anclado al centro del row del trigger,
+     así extiende mitad arriba y mitad abajo y no se corta hacia el final. */
+  top: 50%;
+  right: 0;
+  min-width: 240px;
+  background: #1E1D1B;
+  border-radius: 12px;
+  padding: 16px 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0; visibility: hidden;
+  /* Despliegue: escala desde el centro del propio popover (no slide hacia abajo) */
+  transform: translateY(-50%) scale(0.92);
+  transform-origin: center center;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  z-index: 10;
+}
+/* Visible: por click (.is-open) o por hover sobre el step row */
+.step-popover.is-open,
+.step__text-row:hover .step-popover {
+  opacity: 1; visibility: visible;
+  transform: translateY(-50%) scale(1);
+}
+.step-popover__inner {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 0 12px 0 20px;
+}
+.step-popover__eyebrow {
+  font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular);
+  line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase;
+  color: #fff;
+}
+.step-popover__group {
+  display: flex; flex-direction: column; gap: 4px;
+  align-items: flex-start;
+}
+.step-popover__label {
+  font-family: var(--font-body); font-size: 14px; font-weight: var(--fw-regular);
+  line-height: 20px; letter-spacing: 0.21px;
+  color: #fff;
+}
+.step-popover__cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-body); font-weight: 700; font-size: 18px;
+  line-height: 24px; letter-spacing: -0.36px;
+  color: #fff; text-decoration: none;
+}
+.step-popover__cta svg { width: 24px; height: 24px; color: #fff; }
+.step-popover__cta:hover { color: var(--color-blue-100); }
+.step-popover__cta--plain {
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.step-popover__stack {
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+/* Content interior dentro de step__title y step__text: gap 6
+   (en Figma, "Title Row" + texto van con gap 6 dentro del "Content" container).
+   Como step__tag tiene gap 12 hasta el resto, y entre title y text queremos 6,
+   uso un wrapper visual: el orden HTML es tag → title → text.
+   Para tener gap 12 (tag→title) y gap 6 (title→text), se gestiona por defecto
+   con gap 12; pero el Figma especifica 6 entre title y text. Lo afino: */
+.step__title + .step__text,
+.step__title + .step__text-row { margin-top: -6px; }
+
+/* =========================================================================
+   EQUIPO DE ESPECIALISTAS — 4 cards con BG.svg + foto + nombre + CTA
+   Diseño: Figma node 32:261
+   ========================================================================= */
+.team {
+  /* Degradé blanco→blue-50 que empalma con el bg sólido de FAQ (Figma 32:261) */
+  background: linear-gradient(to bottom, var(--surface) 0%, var(--surface-soft) 91.44%);
+  padding: 64px var(--page-pad-x);
+  display: flex; flex-direction: column; gap: 32px;
+}
+.team__head { text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.team__eyebrow { font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular); line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase; color: var(--text-secondary); }
+.team__title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium); line-height: 52px; letter-spacing: -0.4px; color: var(--text-primary); }
+.team__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.doc { display: flex; flex-direction: column; gap: 12px; }
+.doc__media {
+  position: relative; width: 100%; height: 300px;
+  border-radius: var(--radius-xl); overflow: hidden;
+  box-shadow: 0px 12px 6px rgba(211,211,211,0.35);
+}
+.doc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.doc__photo {
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 96%; height: auto;
+  object-fit: contain; object-position: bottom center;
+}
+.doc__text { display: flex; flex-direction: column; gap: 4px; }
+.doc__name {
+  font-family: var(--font-display); font-size: 24px; font-weight: var(--fw-medium);
+  line-height: 32px; letter-spacing: -0.24px; color: var(--text-primary);
+  padding-bottom: 8px; border-bottom: 1px solid var(--border-default);
+}
+/* Nombre (línea 1) y apellidos (línea 2) — campos separados para el CPT de WordPress */
+.doc__name-given,
+.doc__name-family { display: block; }
+.doc__info { display: flex; flex-direction: column; justify-content: space-between; min-height: 116px; }
+.doc__body { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; }
+.doc__title { font-family: var(--font-body); font-size: 18px; font-weight: 700; line-height: 24px; letter-spacing: -0.36px; color: var(--text-secondary); }
+.doc__role  { font-family: var(--font-body); font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0.21px; color: var(--text-secondary); }
+.doc__cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-body); font-weight: 700; font-size: 18px; line-height: 24px;
+  color: var(--brand-primary);
+}
+.doc__cta svg { width: 24px; height: 24px; flex-shrink: 0; }
+.doc__cta:hover { text-decoration: underline; }
+
+/* Controles del carrusel: solo en mobile (en desktop se ven las 4 cards en grid). */
+.team__controls { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+.team__arrow {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--border-subtle); background: #fff;
+  color: var(--brand-primary);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.team__arrow svg { width: 22px; height: 22px; }
+.team__arrow:hover { background: var(--brand-primary); color: #fff; }
+.team__dots { display: flex; align-items: center; gap: 8px; }
+/* Un dot por card; el activo se expande a pill.
+   appearance:none es necesario para que el <button> muestre su estilo en mobile. */
+.team__dot {
+  appearance: none; -webkit-appearance: none;
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px;
+  background: var(--border-subtle); cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+.team__dot.is-active { width: 30px; background: var(--brand-primary); }
+
+/* =========================================================================
+   PREGUNTAS FRECUENTES — imagen izq + acordeón der + contacto
+   Diseño: Figma node 32:514
+   ========================================================================= */
+.faq { background: var(--surface-soft); padding: 0 var(--page-pad-x) 64px; display: flex; flex-direction: column; gap: 32px; }
+.faq__head { display: flex; flex-direction: column; gap: 12px; }
+.faq__eyebrow { font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-regular); line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase; color: var(--text-secondary); }
+.faq__title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium); line-height: 52px; letter-spacing: -0.4px; color: var(--text-primary); }
+.faq__row { display: grid; grid-template-columns: 481fr 582fr; gap: 137px; align-items: start; }
+.faq__media {
+  width: 100%; aspect-ratio: 481 / 560;
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--color-blue-50);
+}
+.faq__media img { width: 100%; height: 100%; object-fit: cover; }
+.faq__col { display: flex; flex-direction: column; gap: 32px; }
+.faq__panel {
+  background: #fff; border-radius: var(--radius-lg); padding: 20px;
+  display: flex; flex-direction: column; box-shadow: var(--shadow-info);
+}
+.faq-item { padding: 16px 0; border-bottom: 1px solid #ECEEF2; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item__q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0; background: none; border: none; cursor: pointer; text-align: left;
+  font-family: var(--font-display); font-size: 18px; font-weight: var(--fw-medium);
+  line-height: 28px; color: var(--text-primary);
+}
+.faq-item__icon { width: 24px; height: 24px; flex-shrink: 0; color: var(--text-secondary); transition: transform .25s ease; }
+.faq-item.is-open .faq-item__icon { transform: rotate(180deg); }
+.faq-item__a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+.faq-item__a p { padding-top: 12px; font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--text-secondary); }
+.faq-item.is-open .faq-item__a { max-height: 240px; }
+
+.faq__contact { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; }
+.faq__contact-title { font-family: var(--font-display); font-size: 22px; font-weight: var(--fw-medium); line-height: 28px; color: var(--text-primary); }
+.faq__contact-text { font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--text-secondary); margin-bottom: 16px; }
+/* Botón hug al contenido (no full-width); el padding lateral 30px lo da --btn-pad-x */
+.faq__contact-btn { align-self: flex-start; }
+
+/* =========================================================================
+   CTA FINAL — texto + botón + icono Citas grande
+   Diseño: Figma node 32:575
+   ========================================================================= */
+.finalcta { background: var(--brand-primary); padding: 48px var(--page-pad-x); display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.finalcta__body { display: flex; flex-direction: column; gap: 16px; max-width: 685px; }
+.finalcta__title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-medium); line-height: 52px; letter-spacing: -0.4px; color: #fff; }
+.finalcta__text { font-family: var(--font-body); font-size: 18px; line-height: 24px; letter-spacing: 0.27px; color: #fff; max-width: 531px; }
+.finalcta__actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+
+/* =========================================================================
+   FOOTER — componente de marca (lc-footer). Portado del Home.
+   ========================================================================= */
+.lc-footer__top { background: linear-gradient(to bottom, #E7EDF1, #ffffff); padding: 84px 0; }
+.lc-footer__top-inner { display: flex; gap: 36px; justify-content: center; align-items: flex-start; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.lc-footer__contact-col { flex: 0 0 376px; display: flex; flex-direction: column; align-items: flex-start; gap: 29px; }
+.lc-footer__contact-icon { flex-shrink: 0; height: 42px; width: auto; }
+.lc-footer__contact-body { display: flex; flex-direction: column; gap: 18px; }
+.lc-footer__contact-title { font-family: var(--lc-font-heading); font-size: var(--lc-size-h5); font-weight: 500; line-height: var(--lc-lh-h5); letter-spacing: -0.24px; color: var(--lc-text-primary); margin: 0; }
+.lc-footer__contact-items { display: flex; flex-direction: column; gap: 18px; font-family: var(--lc-font-body); font-size: var(--lc-size-body); font-weight: 400; line-height: var(--lc-lh-body); letter-spacing: 0.27px; color: var(--lc-text-secondary); }
+.lc-footer__contact-items p { margin: 0; }
+.lc-footer__contact-items strong { font-weight: 700; letter-spacing: -0.36px; color: var(--lc-text-secondary); }
+.lc-footer__contact-link { color: var(--lc-text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.lc-footer__contact-link:hover { color: var(--lc-brand-primary); }
+.lc-footer__dark { background: var(--lc-brand-primary); padding: 54px 0; }
+.lc-footer__dark-inner { display: flex; gap: 36px; justify-content: center; align-items: flex-start; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.lc-footer__nav-col { flex: 0 0 273px; display: flex; flex-direction: column; gap: 25px; }
+.lc-footer__nav-heading { font-family: var(--lc-font-heading); font-size: var(--lc-size-eyebrow); font-weight: 400; line-height: 14px; letter-spacing: 3.64px; text-transform: uppercase; color: #AACCFF; margin: 0; }
+.lc-footer__nav-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.lc-footer__nav-list a { font-family: var(--lc-font-body); font-size: var(--lc-size-body-sm); font-weight: 400; line-height: var(--lc-lh-body-sm); letter-spacing: 0.21px; color: var(--lc-text-on-brand); text-decoration: none; }
+.lc-footer__nav-list a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.lc-footer__social-col { flex: 0 0 273px; display: flex; flex-direction: column; gap: 54px; }
+.lc-footer__social-col > div { display: flex; flex-direction: column; gap: 25px; }
+.lc-footer__social-icons { display: flex; gap: 23px; align-items: center; }
+.lc-footer__social-link { display: block; width: 36px; height: 36px; transition: opacity 0.15s; }
+.lc-footer__social-link:hover { opacity: 0.75; }
+.lc-footer__social-link img { width: 100%; height: 100%; object-fit: contain; }
+.lc-footer__vigilado { width: 234px; height: 46px; object-fit: contain; object-position: left; }
+.lc-footer__copyright { background: #C9C9C9; padding: 24px 10px 44px; text-align: center; }
+.lc-footer__copyright p { font-family: var(--lc-font-body); font-size: var(--lc-size-caption); font-weight: 400; line-height: 18px; letter-spacing: 0.06px; color: var(--lc-text-primary); margin: 0; }
+@media (max-width: 1199.98px) {
+  .lc-footer__contact-col, .lc-footer__nav-col, .lc-footer__social-col { flex: 1; }
+}
+
+/* =========================================================================
+   RESPONSIVE (mobile-first overrides)
+   ========================================================================= */
+@media (max-width: 1199px) {
+  .hero__panel { padding: 64px 60px; }
+  .why, .services, .team, .faq, .finalcta { padding-left: 60px; padding-right: 60px; }
+  .why__cards { grid-template-columns: repeat(2, 1fr); }
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .flow__track { grid-template-columns: repeat(3, 1fr); padding-left: 60px; padding-right: 60px; }
+  .team__grid { grid-template-columns: repeat(2, 1fr); }
+  .faq__row { gap: 60px; }
+}
+@media (max-width: 991px) {
+  /* En mobile el hero apila imagen (arriba) + panel (abajo). Sin 100vh. */
+  .hero { flex-direction: column; align-items: stretch; }
+  .hero::before { display: none; }  /* el degradé no aplica con layout apilado */
+  /* En mobile la imagen se apila arriba; .hero__media genera caja para el fade. */
+  .hero__media { display: block; position: relative; z-index: 0; }
+  .hero__media::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 112px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0, 45, 114, 0) 0%, var(--brand-primary) 100%);
+  }
+  .hero__bg {
+    position: relative; inset: auto; z-index: 0;
+    width: 100%; height: auto; aspect-ratio: auto;
+    display: block; object-position: center;
+  }
+  .hero__panel {
+    width: 100%; max-width: none;
+    padding: 32px 24px 40px; gap: 24px;
+  }
+  /* Texto del botón principal: corto en mobile para evitar dos líneas. */
+  .hero__btn-full { display: none; }
+  .hero__btn-short { display: inline; }
+  .hero__content { padding-right: 0; }
+  .hero__title { font-size: 34px; line-height: 41px; }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn-lc { width: 100%; }
+  .hero__diff-row { flex-direction: column; gap: 12px; }
+  .hero-diff-card { width: 100%; flex: 0 0 auto; }
+  .breadcrumb { position: static; padding: 16px 24px 0; left: auto; top: auto; }
+
+  .why, .services, .team, .faq, .finalcta { padding-left: 24px; padding-right: 24px; }
+  .why { padding-top: 32px; padding-bottom: 40px; }
+  .why__title, .services__title, .flow__title, .team__title, .faq__title, .finalcta__title { font-size: 28px; line-height: 34px; }
+  .why__cards { grid-template-columns: 1fr; gap: 12px; }
+  .services { padding-bottom: 40px; }
+  .services__grid { grid-template-columns: 1fr; gap: 24px; }
+  .flow { padding-top: 40px; padding-bottom: 56px; }
+  .flow__track { grid-template-columns: 1fr; gap: 24px; padding-left: 24px; padding-right: 24px; }
+  .team { padding-top: 40px; padding-bottom: 40px; }
+  /* Carrusel: slide lateral con scroll-snap nativo. Sangra a los bordes de la
+     sección (margen negativo que compensa los 24px de padding) para que las
+     cards entren y salgan pegadas al borde. */
+  .team__grid {
+    display: flex; gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Full-bleed: el track ocupa todo el ancho (compensa los 24px de padding
+       de la sección) para que las cards se sangren por la pantalla al deslizar.
+       El padding-left de 24px deja SOLO la primera card con su margen inicial;
+       sin scroll-snap forzado, las siguientes pueden sangrar hasta el borde. */
+    margin: 0 -24px; padding: 4px 24px 8px;
+    scrollbar-width: none;
+  }
+  .team__grid::-webkit-scrollbar { display: none; }
+  .team__grid > .doc { flex: 0 0 80%; max-width: 300px; }
+  .team__controls { display: flex; }
+  .faq { padding-top: 40px; padding-bottom: 40px; }
+  .faq__row { grid-template-columns: 1fr; gap: 24px; }
+  .faq__media { aspect-ratio: 4 / 3; }
+  .finalcta { flex-direction: column; align-items: flex-start; padding-top: 32px; padding-bottom: 40px; gap: 24px; }
+  .finalcta__actions { width: 100%; }
+  .finalcta__actions .btn-lc { width: 100%; }
+
+  .lc-footer__top { padding: 42px 0; }
+  .lc-footer__top-inner { flex-direction: column; gap: 42px; }
+  .lc-footer__contact-col { flex: none; width: 100%; }
+  .lc-footer__contact-items { font-size: var(--lc-size-body-sm); line-height: var(--lc-lh-body-sm); gap: 14px; }
+  .lc-footer__dark-inner { flex-direction: column; gap: 36px; }
+  .lc-footer__nav-col, .lc-footer__social-col { flex: none; width: 100%; }
+  .lc-footer__social-col { gap: 36px; }
+}
+@media (max-width: 575px) {
+  .team__grid > .doc { flex-basis: 88%; }
+}

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardiología en Bogotá | LaCardio</title>
+  <meta name="description" content="Cardiología en LaCardio: referentes en Colombia con más de 52 años de experiencia en salud cardiovascular de alta complejidad. Agenda tu cita.">
+
+  <!-- Fuentes: Fira Sans + Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (solo grid/utilities; estilos propios en styles.css) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================ HEADER (clínica) ============================ -->
+  <!-- Componente de marca portado del Home / Componentes marca. NO editar a mano. -->
+
+  <!-- Header desktop (≥992px) -->
+  <header class="lc-header--desktop d-none d-lg-block">
+    <div class="lc-topbar">
+      <div class="lc-topbar__links">
+        <a href="#" class="lc-topbar__link lc-topbar__link--active">Transparencia y acceso a la información</a>
+        <a href="#" class="lc-topbar__link">Atención y servicios a la ciudadanía</a>
+        <a href="#" class="lc-topbar__link">Participación ciudadana</a>
+      </div>
+      <div class="lc-topbar__actions">
+        <a href="#" class="lc-topbar__action">
+          Buscar
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="15.65" y2="15.65"/></svg>
+        </a>
+        <a href="#" class="lc-topbar__action">
+          Contáctanos
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="lc-navbar" aria-label="Navegación principal">
+      <div class="lc-navbar__logo"><a href="/"><img src="../../Componentes marca/Assets/Logo Clinica.svg" alt="LaCardio"></a></div>
+      <div class="lc-navbar__nav">
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Atención<br>al paciente</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item lc-navbar__item--active">
+          <span class="lc-navbar__item-text">Especialidades<br>y servicios</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Para profesionales<br>médicos</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Investigación<br>y educación</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="lc-navbar__item">
+          <span class="lc-navbar__item-text">Conoce<br>LaCardio</span>
+          <svg class="lc-navbar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 12.71L8.45995 9.17C8.27259 8.98375 8.01914 8.8792 7.75495 8.8792C7.49076 8.8792 7.23731 8.98375 7.04995 9.17C6.95622 9.26296 6.88183 9.37356 6.83106 9.49542C6.78029 9.61728 6.75415 9.74798 6.75415 9.88C6.75415 10.012 6.78029 10.1427 6.83106 10.2646C6.88183 10.3864 6.95622 10.497 7.04995 10.59L11.2899 14.83C11.3829 14.9237 11.4935 14.9981 11.6154 15.0489C11.7372 15.0997 11.8679 15.1258 11.9999 15.1258C12.132 15.1258 12.2627 15.0997 12.3845 15.0489C12.5064 14.9981 12.617 14.9237 12.7099 14.83L16.9999 10.59C17.0926 10.4966 17.166 10.3857 17.2157 10.2639C17.2655 10.1421 17.2907 10.0116 17.29 9.88C17.2907 9.74839 17.2655 9.61793 17.2157 9.49609C17.166 9.37425 17.0926 9.26344 16.9999 9.17C16.8126 8.98374 16.5591 8.8792 16.2949 8.8792C16.0308 8.8792 15.7773 8.98375 15.5899 9.17L11.9999 12.71Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+      <div class="lc-navbar__cta"><a href="#agenda" class="lc-btn-agendar">Agendar cita</a></div>
+      <div class="lc-navbar__fundacion"><a href="#"><img src="../../Componentes marca/Assets/Logo Fundacion.svg" alt="Fundación Cardioinfantil"></a></div>
+    </nav>
+  </header>
+
+  <!-- Header mobile: top bar (<992px) -->
+  <header class="lc-header--mobile d-lg-none">
+    <a href="/" class="lc-mobile-logo-clinic"><img src="../../Componentes marca/Assets/Logo Clinica.svg" alt="LaCardio"></a>
+    <a href="#" class="lc-mobile-logo-fundacion"><img src="../../Componentes marca/Assets/Logo Fundacion.svg" alt="Fundación Cardioinfantil"></a>
+  </header>
+
+  <!-- Header mobile: menú slide-down -->
+  <div class="lc-mobile-menu d-lg-none" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <div class="lc-mobile-menu__content">
+      <nav class="lc-mobile-menu__nav" aria-label="Navegación principal mobile">
+        <a href="#" class="lc-mobile-menu__item"><span>Pacientes, familiares, cuidadores</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item lc-mobile-menu__item--active"><span>Servicios y especialidades</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item"><span>Profesionales de la salud</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item"><span>Docencia e investigación</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__item"><span>Conoce LaCardio</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </nav>
+      <div class="lc-mobile-menu__secondary">
+        <a href="#" class="lc-mobile-menu__secondary-item"><span>Transparencia y acceso a la información</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__secondary-item"><span>Atención y servicios a la ciudadanía</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+        <a href="#" class="lc-mobile-menu__secondary-item"><span>Participación ciudadana</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+    </div>
+    <div class="lc-mobile-menu__actions">
+      <a href="#agenda" class="lc-mobile-menu__action-btn"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/Citas.svg" alt="" aria-hidden="true">Agendar cita</a>
+      <a href="#" class="lc-mobile-menu__action-btn"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/dollar.svg" alt="" aria-hidden="true">Realizar pagos</a>
+      <a href="#" class="lc-mobile-menu__action-btn"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/whatsapp-outline.svg" alt="" aria-hidden="true">Contacto</a>
+    </div>
+    <div class="lc-mobile-menu__gap" aria-hidden="true"></div>
+  </div>
+
+  <!-- Header mobile: bottom nav -->
+  <nav class="lc-mobile-bottom-nav d-lg-none" id="bottom-nav" aria-label="Navegación rápida">
+    <div class="lc-mobile-bottom-nav__icons">
+      <button class="lc-mobile-bottom-nav__btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/Menu.svg" alt=""></button>
+      <a href="#agenda" class="lc-mobile-bottom-nav__btn" aria-label="Agendar cita"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/Citas.svg" alt=""></a>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Realizar pagos"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/dollar.svg" alt=""></a>
+      <a href="#" class="lc-mobile-bottom-nav__btn" aria-label="Contacto por WhatsApp"><img src="../../Componentes marca/Assets/Icono/Iconos bottom nav bar/whatsapp-outline.svg" alt=""></a>
+    </div>
+    <button class="lc-mobile-bottom-nav__close" id="close-btn" aria-label="Cerrar menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <main>
+    <!-- =====================================================================
+         OPCIÓN C — Plantilla "Bento Grid"
+         Giro estructural: hero en mosaico de tiles asimétricos, tarjetas
+         flotantes con profundidad, servicios en bento, proceso en tarjetas
+         oscuras. Mantiene colores y tokens de marca.
+         ===================================================================== -->
+
+    <!-- ============================ HERO BENTO ============================ -->
+    <section class="hero-c">
+      <div class="container-lc">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="/" class="breadcrumb__link">Inicio</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="#" class="breadcrumb__link breadcrumb__link--mid">Especialidades y servicios</a>
+          <span class="breadcrumb__ellipsis" aria-hidden="true">…</span>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span class="breadcrumb__current" aria-current="page">Cardiología</span>
+        </nav>
+
+        <div class="bento-hero">
+          <!-- Tile principal: titular + CTA -->
+          <div class="bento bento--headline">
+            <p class="bento--headline__eyebrow t-subtitle">Especialidad</p>
+            <h1 class="bento--headline__title">Cardiología<br>en Bogotá</h1>
+            <p class="bento--headline__lead">Referentes en Cardiología en Colombia, con más de 52 años de experiencia en salud de alta complejidad y un enfoque preventivo, científico e integral.</p>
+            <div class="bento--headline__actions">
+              <a href="#agenda" class="btn-lc btn-lc--primary">Agendar cita en Cardiología</a>
+              <a href="#equipo" class="btn-lc btn-lc--outline">Ver especialistas</a>
+            </div>
+          </div>
+
+          <!-- Tile imagen. TODO (dev): reemplazar por foto real del servicio. -->
+          <div class="bento bento--media is-placeholder" role="img" aria-label="Imagen del servicio de Cardiología (placeholder)">
+            <span class="ph-label">Imagen del servicio<br>de Cardiología</span>
+          </div>
+
+          <!-- Tile diferenciador (marca azul) -->
+          <div class="bento bento--accent">
+            <span class="bento--accent__eyebrow">Diferenciador clínico</span>
+            <p class="bento--accent__title">Clínica de Falla Cardíaca con soporte ECMO</p>
+            <span class="bento--accent__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+          </div>
+
+          <!-- Tile cifra (rojo de marca) -->
+          <div class="bento bento--stat">
+            <p class="bento--stat__num">+52</p>
+            <p class="bento--stat__label">años de experiencia en alta complejidad</p>
+          </div>
+
+          <!-- Tile barra de capacidades (chips) -->
+          <div class="bento bento--pills">
+            <span class="bento-pill">Angio TAC Coronario</span>
+            <span class="bento-pill">Falla cardíaca</span>
+            <span class="bento-pill">Arritmias</span>
+            <span class="bento-pill">Rehabilitación cardíaca</span>
+            <span class="bento-pill">Urgencias 24/7</span>
+            <span class="bento-pill">Acreditación JCI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== POR QUÉ ELEGIRNOS (tarjetas flotantes) ===================== -->
+    <section class="edge-c">
+      <div class="container-lc edge-c__inner">
+        <div class="edge-c__intro">
+          <p class="edge-c__eyebrow t-subtitle"><span class="edge-c__dot" aria-hidden="true"></span>Quiénes somos</p>
+          <h2 class="edge-c__title">Nuestra ventaja<br>en excelencia</h2>
+          <p class="edge-c__lead">Con más de medio siglo de trayectoria, un equipo dedicado y tecnología de punta, lideramos la salud cardiovascular de alta complejidad en Colombia.</p>
+          <a href="#agenda" class="edge-c__cta">Agenda tu valoración
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="edge-c__cards">
+          <article class="edge-card edge-card--lg">
+            <span class="edge-card__label">Procedimientos al año</span>
+            <p class="edge-card__num">+50.000</p>
+          </article>
+          <article class="edge-card edge-card--md">
+            <span class="edge-card__label">Trasplante de corazón desde</span>
+            <p class="edge-card__num">1985</p>
+          </article>
+          <article class="edge-card edge-card--sm">
+            <span class="edge-card__label">Acreditación internacional</span>
+            <p class="edge-card__num">JCI</p>
+          </article>
+          <article class="edge-card edge-card--sm edge-card--accent">
+            <span class="edge-card__label">Liderando desde</span>
+            <p class="edge-card__num">1977</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICIOS Y PROCEDIMIENTOS (bento) ===================== -->
+    <section class="serv-c">
+      <div class="container-lc">
+        <div class="section-head-c">
+          <p class="t-subtitle section-head-c__eyebrow">Qué hacemos</p>
+          <h2 class="section-head-c__title">Servicios y procedimientos</h2>
+        </div>
+        <div class="serv-c__bento">
+          <!-- Tile grande con imagen -->
+          <article class="serv-tile serv-tile--feature">
+            <div class="serv-tile__media is-placeholder" aria-hidden="true"><span class="ph-label">Imagen</span></div>
+            <div class="serv-tile__overlay">
+              <span class="serv-tile__tag">Consulta</span>
+              <h3 class="serv-tile__title">Consulta especializada en enfermedades del corazón</h3>
+              <p class="serv-tile__text">Evaluación de enfermedades cardiovasculares y factores de riesgo, con enfoque preventivo.</p>
+            </div>
+          </article>
+
+          <article class="serv-tile serv-tile--solid">
+            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <h3 class="serv-tile__title">Insuficiencia cardíaca</h3>
+            <p class="serv-tile__text">Diagnóstico y tratamiento integral.</p>
+          </article>
+
+          <article class="serv-tile serv-tile--tint">
+            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-7 4 14 2-7h7"/></svg></span>
+            <h3 class="serv-tile__title">Arritmias cardíacas</h3>
+            <p class="serv-tile__text">Evaluación y manejo del ritmo del corazón.</p>
+          </article>
+
+          <article class="serv-tile serv-tile--tint">
+            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <h3 class="serv-tile__title">Evaluación pre-trasplante</h3>
+            <p class="serv-tile__text">Valoración cardíaca completa.</p>
+          </article>
+
+          <article class="serv-tile serv-tile--solid">
+            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <h3 class="serv-tile__title">Prevención y rehabilitación</h3>
+            <p class="serv-tile__text">Programa cardiovascular integral.</p>
+          </article>
+
+          <!-- Tile destacado ancho -->
+          <article class="serv-tile serv-tile--wide">
+            <div class="serv-tile__wide-body">
+              <span class="serv-tile__tag serv-tile__tag--light">Programa insignia</span>
+              <h3 class="serv-tile__title">Clínica de Falla Cardíaca con soporte ECMO</h3>
+              <p class="serv-tile__text">Máquinas de soporte circulatorio para la recuperación inmediata de pacientes con insuficiencia cardíaca.</p>
+            </div>
+            <a href="#agenda" class="btn-lc btn-lc--ghost-white">Conocer más</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROCESO DE ATENCIÓN (tarjetas oscuras) ===================== -->
+    <section class="flow-c">
+      <div class="container-lc flow-c__inner">
+        <div class="flow-c__intro">
+          <p class="t-subtitle section-head-c__eyebrow">Cómo es la atención</p>
+          <h2 class="section-head-c__title">Tu proceso<br>paso a paso</h2>
+          <p class="flow-c__lead">Un recorrido claro y acompañado, desde tu primera cita hasta el seguimiento.</p>
+        </div>
+        <ol class="flow-c__track">
+          <li class="flow-c-card">
+            <span class="flow-c-card__dot" aria-hidden="true"></span>
+            <span class="flow-c-card__num">01</span>
+            <h3 class="flow-c-card__title">Agenda tu cita</h3>
+            <p class="flow-c-card__text">En lacardio.org, por teléfono o de forma presencial.</p>
+          </li>
+          <li class="flow-c-card">
+            <span class="flow-c-card__dot" aria-hidden="true"></span>
+            <span class="flow-c-card__num">02</span>
+            <h3 class="flow-c-card__title">Valoración inicial</h3>
+            <p class="flow-c-card__text">Con el especialista en el servicio de Cardiología.</p>
+          </li>
+          <li class="flow-c-card">
+            <span class="flow-c-card__dot" aria-hidden="true"></span>
+            <span class="flow-c-card__num">03</span>
+            <h3 class="flow-c-card__title">Exámenes diagnósticos</h3>
+            <p class="flow-c-card__text">Estudios complementarios de diagnóstico, si aplica.</p>
+          </li>
+          <li class="flow-c-card">
+            <span class="flow-c-card__dot" aria-hidden="true"></span>
+            <span class="flow-c-card__num">04</span>
+            <h3 class="flow-c-card__title">Plan de tratamiento</h3>
+            <p class="flow-c-card__text">Personalizado y multidisciplinario para tu caso.</p>
+          </li>
+          <li class="flow-c-card">
+            <span class="flow-c-card__dot" aria-hidden="true"></span>
+            <span class="flow-c-card__num">05</span>
+            <h3 class="flow-c-card__title">Seguimiento</h3>
+            <p class="flow-c-card__text">Control continuo y rehabilitación si el caso lo requiere.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== EQUIPO DE ESPECIALISTAS ===================== -->
+    <!-- Directorio dinámico. TODO (dev): conectar al CPT/directorio médico de WordPress. -->
+    <section class="team-c" id="equipo">
+      <div class="container-lc">
+        <div class="section-head-c">
+          <p class="t-subtitle section-head-c__eyebrow">Quién te atiende</p>
+          <h2 class="section-head-c__title">Nuestro equipo de especialistas</h2>
+        </div>
+        <div class="team-c__grid">
+          <article class="docc-card">
+            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
+            <div class="docc-card__body">
+              <h3 class="docc-card__name">Nombre del especialista</h3>
+              <p class="docc-card__role">Cardiología clínica</p>
+            </div>
+          </article>
+          <article class="docc-card">
+            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
+            <div class="docc-card__body">
+              <h3 class="docc-card__name">Nombre del especialista</h3>
+              <p class="docc-card__role">Falla cardíaca</p>
+            </div>
+          </article>
+          <article class="docc-card">
+            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
+            <div class="docc-card__body">
+              <h3 class="docc-card__name">Nombre del especialista</h3>
+              <p class="docc-card__role">Arritmias</p>
+            </div>
+          </article>
+          <article class="docc-card">
+            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
+            <div class="docc-card__body">
+              <h3 class="docc-card__name">Nombre del especialista</h3>
+              <p class="docc-card__role">Rehabilitación cardiovascular</p>
+            </div>
+          </article>
+        </div>
+        <div class="team-c__foot"><a href="#" class="btn-lc btn-lc--outline">Ver directorio completo</a></div>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
+    <section class="faq-c">
+      <div class="container-lc faq-c__inner">
+        <aside class="faq-c__aside">
+          <p class="t-subtitle section-head-c__eyebrow">Resolvemos tus dudas</p>
+          <h2 class="section-head-c__title">Preguntas frecuentes</h2>
+          <p class="faq-c__note">¿No encuentras tu respuesta? Escríbenos por WhatsApp o llámanos.</p>
+          <a href="tel:+5716014824445" class="faq-c__phone">601 482 4445</a>
+        </aside>
+        <div class="faq-c__list">
+          <div class="faq-item js-faq">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span>¿Necesito orden médica para Cardiología?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-item__a"><p>Sí, la orden debe ser expedida por médico general o especialista relacionado.</p></div>
+          </div>
+          <div class="faq-item js-faq">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span>¿Atienden por EPS?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-item__a"><p>Sí, trabajamos con las principales EPS del país.</p></div>
+          </div>
+          <div class="faq-item js-faq">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span>¿Puedo agendar en línea?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-item__a"><p>Sí, en lacardio.org, por teléfono o de forma presencial.</p></div>
+          </div>
+          <div class="faq-item js-faq">
+            <button type="button" class="faq-item__q" aria-expanded="false">
+              <span>¿Tienen urgencias cardiovasculares 24/7?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-item__a"><p>Sí, disponibles las 24 horas todos los días.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL — AGENDA TU CITA ===================== -->
+    <section class="cta-c" id="agenda">
+      <div class="container-lc cta-c__inner">
+        <div class="cta-c__text">
+          <h2 class="cta-c__title">Agenda tu valoración cardiovascular</h2>
+          <p class="cta-c__lead">Da el primer paso hacia el cuidado de tu corazón con el respaldo de LaCardio.</p>
+          <div class="cta-c__actions">
+            <a href="#" class="btn-lc btn-lc--on-accent">Agendar cita médica</a>
+            <a href="tel:+5716014824445" class="btn-lc btn-lc--ghost-white">601 482 4445</a>
+          </div>
+        </div>
+        <!-- TODO (dev): reemplazar por imagen real del servicio. -->
+        <div class="cta-c__media is-placeholder" role="img" aria-label="Imagen del servicio (placeholder)"><span class="ph-label">Imagen del servicio</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER (clínica) ============================ -->
+  <footer class="lc-footer" id="footer" aria-label="Pie de página">
+    <div class="lc-footer__top">
+      <div class="lc-footer__top-inner">
+        <div class="lc-footer__contact-col">
+          <img src="../../Componentes marca/Assets/Icono/pointer-footer.svg" alt="" aria-hidden="true" class="lc-footer__contact-icon">
+          <div class="lc-footer__contact-body">
+            <h3 class="lc-footer__contact-title">Visítanos</h3>
+            <div class="lc-footer__contact-items">
+              <p><strong>Sede principal:</strong><br>LaCardio, Calle 163A # 13B-60</p>
+              <p><strong>Sede ambulatorio:</strong><br>LaCardio 102, Av. Carrera 19 # 102-31</p>
+            </div>
+          </div>
+        </div>
+        <div class="lc-footer__contact-col">
+          <img src="../../Componentes marca/Assets/Icono/mail-footer.svg" alt="" aria-hidden="true" class="lc-footer__contact-icon">
+          <div class="lc-footer__contact-body">
+            <h3 class="lc-footer__contact-title">Escríbenos</h3>
+            <div class="lc-footer__contact-items">
+              <p><strong>PQRS:</strong><br><a href="mailto:fciquejas@lacardio.org" class="lc-footer__contact-link">fciquejas@lacardio.org</a></p>
+              <p><strong>Solicitud de historia clínica:</strong><br><a href="mailto:resultados@lacardio.org" class="lc-footer__contact-link">resultados@lacardio.org</a></p>
+              <p><strong>Notificaciones judiciales:</strong><br><a href="mailto:notificacionesjudiciales@lacardio.org" class="lc-footer__contact-link">notificacionesjudiciales@lacardio.org</a></p>
+              <p><strong>Radicación de factura electrónica:</strong><br><a href="mailto:recepcionfacturaelectronica@lacardio.org" class="lc-footer__contact-link">recepcionfacturaelectronica@lacardio.org</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="lc-footer__contact-col">
+          <img src="../../Componentes marca/Assets/Icono/telefono-footer.svg" alt="" aria-hidden="true" class="lc-footer__contact-icon">
+          <div class="lc-footer__contact-body">
+            <h3 class="lc-footer__contact-title">Comunícate con nosotros</h3>
+            <div class="lc-footer__contact-items">
+              <p><strong>Teléfono:</strong><br><a href="tel:+5716014824445" class="lc-footer__contact-link">601 482 4445</a></p>
+              <p><strong>Línea gratuita nacional:</strong><br><a href="tel:018000128818" class="lc-footer__contact-link">01 8000 128 818</a></p>
+              <p><strong>WhatsApp:</strong><br><a href="https://wa.me/573173727840" class="lc-footer__contact-link">+601 3173727840</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lc-footer__dark">
+      <div class="lc-footer__dark-inner">
+        <nav class="lc-footer__nav-col" aria-labelledby="fnav-pacientes">
+          <h4 class="lc-footer__nav-heading" id="fnav-pacientes">Pacientes</h4>
+          <ul class="lc-footer__nav-list">
+            <li><a href="#">Resultados e Historia clínica</a></li>
+            <li><a href="#">Directorio médico</a></li>
+            <li><a href="#">PQRS Pacientes</a></li>
+            <li><a href="#">Ubicación de instalaciones</a></li>
+            <li><a href="#">Derechos y deberes</a></li>
+            <li><a href="#">Pagos en línea</a></li>
+          </ul>
+        </nav>
+        <nav class="lc-footer__nav-col" aria-labelledby="fnav-funcionarios">
+          <h4 class="lc-footer__nav-heading" id="fnav-funcionarios">Funcionarios</h4>
+          <ul class="lc-footer__nav-list">
+            <li><a href="#">Intranet</a></li>
+            <li><a href="#">Correo institucional</a></li>
+            <li><a href="#">Sistema de gestión Almera</a></li>
+            <li><a href="#">Línea de integridad</a></li>
+          </ul>
+        </nav>
+        <nav class="lc-footer__nav-col" aria-labelledby="fnav-nosotros">
+          <h4 class="lc-footer__nav-heading" id="fnav-nosotros">Sobre nosotros</h4>
+          <ul class="lc-footer__nav-list">
+            <li><a href="#">Filosofía corporativa</a></li>
+            <li><a href="#">Convenios de atención</a></li>
+            <li><a href="#">Nuestro modelo</a></li>
+            <li><a href="#">Gobierno corporativo</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Fundación Cardio Infantil</a></li>
+          </ul>
+        </nav>
+        <div class="lc-footer__social-col">
+          <div>
+            <h4 class="lc-footer__nav-heading">Síguenos</h4>
+            <div class="lc-footer__social-icons">
+              <a href="#" class="lc-footer__social-link" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><img src="../../Componentes marca/Assets/RRSS/X.svg" alt="X" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="../../Componentes marca/Assets/RRSS/Facebook.svg" alt="Facebook" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img src="../../Componentes marca/Assets/RRSS/Youtube.svg" alt="YouTube" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="../../Componentes marca/Assets/RRSS/Instagram.svg" alt="Instagram" width="36" height="36"></a>
+              <a href="#" class="lc-footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="../../Componentes marca/Assets/RRSS/Linkedin.svg" alt="LinkedIn" width="36" height="36"></a>
+            </div>
+          </div>
+          <img src="../../Componentes marca/Assets/logo-vigilado.png" alt="Vigilado Supersalud" class="lc-footer__vigilado">
+        </div>
+      </div>
+    </div>
+    <div class="lc-footer__copyright">
+      <p>Copyright © 2026 - Todos los derechos, Fundación Cardioinfantil Instituto de Cardiología, Calle 163A # 13B - 60 Bogotá, Colombia</p>
+    </div>
+  </footer><!-- /lc-footer -->
+
+  <!-- jQuery (WordPress lo incluye por defecto) + scripts propios -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
