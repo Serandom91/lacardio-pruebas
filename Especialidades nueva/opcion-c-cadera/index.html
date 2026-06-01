@@ -118,296 +118,413 @@
          ===================================================================== -->
 
     <!-- ============================ HERO BENTO ============================ -->
+    <!-- Figma: hero-bento 53:123 -->
     <section class="hero-c">
-      <div class="container-lc">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
-          <a href="/" class="breadcrumb__link">Inicio</a>
-          <span class="breadcrumb__sep" aria-hidden="true">/</span>
-          <a href="#" class="breadcrumb__link breadcrumb__link--mid">Especialidades y servicios</a>
-          <span class="breadcrumb__ellipsis" aria-hidden="true">…</span>
-          <span class="breadcrumb__sep" aria-hidden="true">/</span>
-          <span class="breadcrumb__current" aria-current="page">Cirugía de cadera</span>
-        </nav>
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/" class="breadcrumb__link">Inicio</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <a href="#" class="breadcrumb__link breadcrumb__link--mid">Especialidades y servicios</a>
+        <span class="breadcrumb__ellipsis" aria-hidden="true">…</span>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Cirugía de cadera</span>
+      </nav>
 
-        <div class="bento-hero">
-          <!-- Tile principal: titular + CTA -->
-          <div class="bento bento--headline">
-            <p class="bento--headline__eyebrow t-subtitle">Especialidad</p>
-            <h1 class="bento--headline__title">Cirugía de<br>cadera en Bogotá</h1>
-            <p class="bento--headline__lead">Referentes en Cirugía de cadera en Colombia. Combinamos más de 52 años de experiencia clínica con tecnología de última generación y atención personalizada e integral.</p>
-            <div class="bento--headline__actions">
+      <div class="container-lc">
+        <div class="hero-c__grid">
+          <!-- Columna izquierda: tarjeta blanca con titular + CTAs (53:128) -->
+          <div class="hero-c__card">
+            <div class="hero-c__head">
+              <p class="t-subtitle hero-c__eyebrow">Especialidad</p>
+              <h1 class="hero-c__title">Cirugía de cadera en Bogotá</h1>
+              <p class="hero-c__lead">Referentes en Cirugía de cadera en Colombia. Combinamos <strong>más de 52 años de experiencia clínica</strong> con tecnología de última generación y atención personalizada e integral.</p>
+            </div>
+            <div class="hero-c__actions">
               <a href="#agenda" class="btn-lc btn-lc--primary">Agendar cita en Cirugía de cadera</a>
               <a href="#equipo" class="btn-lc btn-lc--outline">Ver especialistas</a>
             </div>
           </div>
 
-          <!-- Tile imagen. TODO (dev): reemplazar por foto real del servicio. -->
-          <div class="bento bento--media is-placeholder" role="img" aria-label="Imagen del servicio de Cirugía de cadera (placeholder)">
-            <span class="ph-label">Imagen del servicio<br>de Cirugía de cadera</span>
-          </div>
-
-          <!-- Tile diferenciador (marca azul) -->
-          <div class="bento bento--accent">
-            <span class="bento--accent__eyebrow">Diferenciador clínico</span>
-            <p class="bento--accent__title">Protocolo ERAS: alta a casa en 2 días</p>
-            <span class="bento--accent__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-          </div>
-
-          <!-- Tile cifra (rojo de marca) -->
-          <div class="bento bento--stat">
-            <p class="bento--stat__num">+52</p>
-            <p class="bento--stat__label">años de experiencia en alta complejidad</p>
-          </div>
-
-          <!-- Tile barra de capacidades (chips) -->
-          <div class="bento bento--pills">
-            <span class="bento-pill">Reemplazo total</span>
-            <span class="bento-pill">Mínima invasión</span>
-            <span class="bento-pill">Protocolo ERAS</span>
-            <span class="bento-pill">Artroplastia de revisión</span>
-            <span class="bento-pill">Medicina deportiva</span>
-            <span class="bento-pill">Acreditación JCI</span>
+          <!-- Columna derecha: foto + dos tiles (53:467) -->
+          <div class="hero-c__aside">
+            <div class="hero-c__photo">
+              <img src="../assets/images/img-hero-bento.png" alt="Equipo de Cirugía de cadera de LaCardio">
+            </div>
+            <div class="hero-c__tiles">
+              <!-- Tile diferenciador ERAS (azul) -->
+              <div class="hero-c-tile hero-c-tile--eras">
+                <p class="hero-c-tile__kicker">Protocolo</p>
+                <p class="hero-c-tile__big">ERAS</p>
+                <p class="hero-c-tile__sub">Alta a casa en 2 días</p>
+              </div>
+              <!-- Tile cifra +52 (rojo) -->
+              <div class="hero-c-tile hero-c-tile--stat">
+                <p class="hero-c-tile__big">+ 52</p>
+                <p class="hero-c-tile__stat-label">Años de experiencia en alta complejidad</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== POR QUÉ ELEGIRNOS (tarjetas flotantes) ===================== -->
-    <section class="edge-c">
-      <div class="container-lc edge-c__inner">
-        <div class="edge-c__intro">
-          <p class="edge-c__eyebrow t-subtitle"><span class="edge-c__dot" aria-hidden="true"></span>Quiénes somos</p>
-          <h2 class="edge-c__title">Nuestra ventaja<br>en excelencia</h2>
-          <p class="edge-c__lead">Con más de medio siglo de trayectoria, un equipo dedicado y tecnología de punta, lideramos la cirugía ortopédica de alta complejidad en Colombia.</p>
-          <a href="#agenda" class="edge-c__cta">Solicita tu valoración
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+    <!-- ===================== QUIÉNES SOMOS — Nuestra ventaja en excelencia ===================== -->
+    <!-- Figma: quienes-somos-container 53:152 · cards 53:156 (reposo gris → hover rojo) -->
+    <section class="qs">
+      <div class="container-lc qs__inner">
+        <div class="qs__title">
+          <div class="qs__text">
+            <div class="qs__head">
+              <p class="t-subtitle qs__eyebrow">Quiénes somos</p>
+              <h2 class="qs__h2">Nuestra ventaja en excelencia</h2>
+            </div>
+            <p class="qs__lead">Con más de medio siglo de trayectoria, un equipo dedicado y tecnología de punta, lideramos la cirugía ortopédica de alta complejidad en Colombia.</p>
+          </div>
+          <a href="#agenda" class="btn-lc btn-lc--outline qs__cta">Solicita tu valoración</a>
         </div>
-        <div class="edge-c__cards">
-          <article class="edge-card edge-card--lg">
-            <span class="edge-card__label">Procedimientos al año</span>
-            <p class="edge-card__num">+50.000</p>
-          </article>
-          <article class="edge-card edge-card--md">
-            <span class="edge-card__label">Alta a casa en</span>
-            <p class="edge-card__num">2 días</p>
-          </article>
-          <article class="edge-card edge-card--sm">
-            <span class="edge-card__label">Acreditación internacional</span>
-            <p class="edge-card__num">JCI</p>
-          </article>
-          <article class="edge-card edge-card--sm edge-card--accent">
-            <span class="edge-card__label">Liderando desde</span>
-            <p class="edge-card__num">1977</p>
-          </article>
+        <div class="qs__cards">
+          <div class="qs__col">
+            <article class="qs-card">
+              <span class="qs-card__label">Alta a casa en</span>
+              <p class="qs-card__value">2 días</p>
+            </article>
+            <article class="qs-card">
+              <span class="qs-card__label">Liderando desde</span>
+              <p class="qs-card__value">1977</p>
+            </article>
+          </div>
+          <div class="qs__col qs__col--end">
+            <article class="qs-card">
+              <span class="qs-card__label">Acreditación internacional</span>
+              <p class="qs-card__value">JCI</p>
+            </article>
+            <article class="qs-card">
+              <span class="qs-card__label">Procedimientos al año</span>
+              <p class="qs-card__value">+50.000</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SERVICIOS Y PROCEDIMIENTOS (bento) ===================== -->
-    <section class="serv-c">
-      <div class="container-lc">
-        <div class="section-head-c">
-          <p class="t-subtitle section-head-c__eyebrow">Qué hacemos</p>
-          <h2 class="section-head-c__title">Servicios y procedimientos</h2>
+    <!-- ===================== SERVICIOS Y PROCEDIMIENTOS ===================== -->
+    <!-- Figma: servicios-container 53:177 -->
+    <section class="serv">
+      <div class="container-lc serv__inner">
+        <div class="serv__head">
+          <p class="t-subtitle serv__eyebrow">Qué hacemos</p>
+          <h2 class="serv__title">Servicios y procedimientos</h2>
         </div>
-        <div class="serv-c__bento">
-          <!-- Tile grande con imagen -->
-          <article class="serv-tile serv-tile--feature">
-            <div class="serv-tile__media is-placeholder" aria-hidden="true"><span class="ph-label">Imagen</span></div>
-            <div class="serv-tile__overlay">
-              <span class="serv-tile__tag">Cirugía</span>
-              <h3 class="serv-tile__title">Reemplazo total de cadera con mínima invasión</h3>
-              <p class="serv-tile__text">Artroplastia con prótesis de última generación e incisiones milimétricas que preservan la musculatura.</p>
+        <div class="serv__body">
+          <div class="serv__row">
+            <!-- Card destacada con imagen (53:183) -->
+            <article class="serv-feature">
+              <img class="serv-feature__img" src="../assets/images/img-card-reemplazo.png" alt="Reemplazo total de cadera con mínima invasión">
+              <div class="serv-feature__text">
+                <h3 class="serv-feature__title">Reemplazo total de cadera con mínima invasión</h3>
+                <p class="serv-feature__desc">Artroplastia con prótesis de última generación e incisiones milimétricas que preservan la musculatura.</p>
+              </div>
+            </article>
+
+            <!-- Cluster 2×2 de procedimientos -->
+            <div class="serv__cards">
+              <article class="serv-card serv-card--dark">
+                <span class="serv-card__icon"><img src="../assets/icons/icon-artroplastia.svg" alt="" width="60" height="60" aria-hidden="true"></span>
+                <div class="serv-card__text">
+                  <h3 class="serv-card__title">Artroplastia de revisión</h3>
+                  <p class="serv-card__desc">Recambio de prótesis dañadas o afectadas.</p>
+                </div>
+              </article>
+              <article class="serv-card serv-card--light">
+                <span class="serv-card__icon"><img src="../assets/icons/icono-artroscopia.svg" alt="" width="60" height="60" aria-hidden="true"></span>
+                <div class="serv-card__text">
+                  <h3 class="serv-card__title">Artroscopia de cadera</h3>
+                  <p class="serv-card__desc">Tratamiento del pinzamiento femoroacetabular.</p>
+                </div>
+              </article>
+              <article class="serv-card serv-card--light">
+                <span class="serv-card__icon"><img src="../assets/icons/icon-osteotomia.svg" alt="" width="60" height="60" aria-hidden="true"></span>
+                <div class="serv-card__text">
+                  <h3 class="serv-card__title">Osteotomía pélvica</h3>
+                  <p class="serv-card__desc">Corrección de la displasia de cadera.</p>
+                </div>
+              </article>
+              <article class="serv-card serv-card--dark">
+                <span class="serv-card__icon"><img src="../assets/icons/icono-cuidado.svg" alt="" width="60" height="60" aria-hidden="true"></span>
+                <div class="serv-card__text">
+                  <h3 class="serv-card__title">Cuidado perioperatorio</h3>
+                  <p class="serv-card__desc">Manejo multimodal para movilización temprana.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Programa insignia ERAS (55:185) -->
+          <article class="serv-eras">
+            <span class="serv-eras__tag">Programa insignia</span>
+            <div class="serv-eras__row">
+              <div class="serv-eras__text">
+                <h3 class="serv-eras__title">Protocolo ERAS: recuperación acelerada</h3>
+                <p class="serv-eras__desc">Manejo multimodal que reduce el dolor postoperatorio y permite el alta a casa en solo 2 días.</p>
+              </div>
+              <a href="#agenda" class="btn-lc btn-lc--ghost-white serv-eras__btn">Conoce más</a>
             </div>
           </article>
-
-          <article class="serv-tile serv-tile--solid">
-            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
-            <h3 class="serv-tile__title">Artroplastia de revisión</h3>
-            <p class="serv-tile__text">Recambio de prótesis dañadas o infectadas.</p>
-          </article>
-
-          <article class="serv-tile serv-tile--tint">
-            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-            <h3 class="serv-tile__title">Artroscopia de cadera</h3>
-            <p class="serv-tile__text">Tratamiento del pinzamiento femoroacetabular.</p>
-          </article>
-
-          <article class="serv-tile serv-tile--tint">
-            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="18" r="2"/></svg></span>
-            <h3 class="serv-tile__title">Osteotomía pélvica</h3>
-            <p class="serv-tile__text">Corrección de la displasia de cadera.</p>
-          </article>
-
-          <article class="serv-tile serv-tile--solid">
-            <span class="serv-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            <h3 class="serv-tile__title">Cuidado perioperatorio</h3>
-            <p class="serv-tile__text">Manejo multimodal para movilización temprana.</p>
-          </article>
-
-          <!-- Tile destacado ancho -->
-          <article class="serv-tile serv-tile--wide">
-            <div class="serv-tile__wide-body">
-              <span class="serv-tile__tag serv-tile__tag--light">Programa insignia</span>
-              <h3 class="serv-tile__title">Protocolo ERAS: recuperación acelerada</h3>
-              <p class="serv-tile__text">Manejo multimodal que reduce el dolor postoperatorio y permite el alta a casa en solo 2 días.</p>
-            </div>
-            <a href="#agenda" class="btn-lc btn-lc--ghost-white">Conocer más</a>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== PROCESO DE ATENCIÓN (tarjetas oscuras) ===================== -->
-    <section class="flow-c">
-      <div class="container-lc flow-c__inner">
-        <div class="flow-c__intro">
-          <p class="t-subtitle section-head-c__eyebrow">Cómo es la atención</p>
-          <h2 class="section-head-c__title">Tu proceso<br>paso a paso</h2>
-          <p class="flow-c__lead">Un recorrido claro y acompañado, desde tu primera cita hasta el seguimiento.</p>
+    <!-- ===================== PROCESO PASO A PASO ===================== -->
+    <!-- Figma: paso-paso-container 53:225 · cada paso hace fade-in al entrar completo al viewport (scripts.js) -->
+    <section class="flow" id="proceso">
+      <div class="container-lc flow__inner">
+        <div class="flow__header">
+          <p class="t-subtitle flow__eyebrow">Nuestro modelo de atención</p>
+          <h2 class="flow__title">Tu proceso, paso a paso</h2>
+          <p class="flow__lead">Un recorrido claro y acompañado, desde tu primera cita hasta el seguimiento.</p>
         </div>
-        <ol class="flow-c__track">
-          <li class="flow-c-card">
-            <span class="flow-c-card__dot" aria-hidden="true"></span>
-            <span class="flow-c-card__num">01</span>
-            <h3 class="flow-c-card__title">Agenda tu cita</h3>
-            <p class="flow-c-card__text">En lacardio.org, por teléfono o de forma presencial.</p>
+        <ol class="flow__steps js-flow-steps">
+          <li class="flow-step flow-step--channels">
+            <span class="flow-step__num" aria-hidden="true">01</span>
+            <div class="flow-step__content">
+              <h3 class="flow-step__title">Prográmate</h3>
+              <p class="flow-step__text">A través de uno de los siguientes canales</p>
+            </div>
+            <div class="flow-step__channels">
+              <div class="flow-ch">
+                <p class="flow-ch__label">Portal web:</p>
+                <a class="flow-ch__link" href="https://www.lacardio.org">LaCardio.org
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <div class="flow-ch">
+                <p class="flow-ch__label">Teléfono de atención:</p>
+                <a class="flow-ch__link flow-ch__link--plain" href="tel:+5716014824445">601 482 4445</a>
+              </div>
+              <div class="flow-ch">
+                <p class="flow-ch__label">Presencial:</p>
+                <div class="flow-ch__stack">
+                  <a class="flow-ch__link" href="#">Sede principal
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <a class="flow-ch__link" href="#">LaCardio 102
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="flow-c-card">
-            <span class="flow-c-card__dot" aria-hidden="true"></span>
-            <span class="flow-c-card__num">02</span>
-            <h3 class="flow-c-card__title">Valoración inicial</h3>
-            <p class="flow-c-card__text">Con el especialista en el servicio de Cirugía de cadera.</p>
+          <li class="flow-step">
+            <span class="flow-step__num" aria-hidden="true">02</span>
+            <div class="flow-step__content">
+              <h3 class="flow-step__title">Valoración</h3>
+              <p class="flow-step__text">Uno de nuestros especialistas en Cirugía de cadera hará una valoración inicial.</p>
+            </div>
           </li>
-          <li class="flow-c-card">
-            <span class="flow-c-card__dot" aria-hidden="true"></span>
-            <span class="flow-c-card__num">03</span>
-            <h3 class="flow-c-card__title">Exámenes diagnósticos</h3>
-            <p class="flow-c-card__text">Estudios complementarios de diagnóstico, si aplica.</p>
+          <li class="flow-step">
+            <span class="flow-step__num" aria-hidden="true">03</span>
+            <div class="flow-step__content">
+              <h3 class="flow-step__title">Exámenes</h3>
+              <p class="flow-step__text">Si es necesario, se realizarán exámenes diagnósticos complementarios.</p>
+            </div>
           </li>
-          <li class="flow-c-card">
-            <span class="flow-c-card__dot" aria-hidden="true"></span>
-            <span class="flow-c-card__num">04</span>
-            <h3 class="flow-c-card__title">Plan de tratamiento</h3>
-            <p class="flow-c-card__text">Personalizado y multidisciplinario para tu caso.</p>
+          <li class="flow-step">
+            <span class="flow-step__num" aria-hidden="true">04</span>
+            <div class="flow-step__content">
+              <h3 class="flow-step__title">Tratamiento</h3>
+              <p class="flow-step__text">Recibirás un plan de tratamiento personalizado y multidisciplinario.</p>
+            </div>
           </li>
-          <li class="flow-c-card">
-            <span class="flow-c-card__dot" aria-hidden="true"></span>
-            <span class="flow-c-card__num">05</span>
-            <h3 class="flow-c-card__title">Seguimiento</h3>
-            <p class="flow-c-card__text">Control continuo y rehabilitación si el caso lo requiere.</p>
+          <li class="flow-step">
+            <span class="flow-step__num" aria-hidden="true">05</span>
+            <div class="flow-step__content">
+              <h3 class="flow-step__title">Seguimiento</h3>
+              <p class="flow-step__text">Se realizará un seguimiento continuo, control y rehabilitación.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ===================== EQUIPO DE ESPECIALISTAS ===================== -->
-    <!-- Directorio dinámico. TODO (dev): conectar al CPT/directorio médico de WordPress. -->
-    <section class="team-c" id="equipo">
-      <div class="container-lc">
-        <div class="section-head-c">
-          <p class="t-subtitle section-head-c__eyebrow">Quién te atiende</p>
-          <h2 class="section-head-c__title">Nuestro equipo de especialistas</h2>
+    <!-- ===================== EQUIPO DE ESPECIALISTAS (4 cards) ===================== -->
+    <!-- Idéntica a opción B (Figma 32:261). Directorio dinámico → conectar al CPT de WordPress. -->
+    <section class="team" id="equipo">
+      <div class="container-lc team__inner">
+        <div class="team__head">
+          <p class="team__eyebrow">quién te atiende</p>
+          <h2 class="team__title">Nuestro equipo de especialistas</h2>
         </div>
-        <div class="team-c__grid">
-          <article class="docc-card">
-            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
-            <div class="docc-card__body">
-              <h3 class="docc-card__name">Nombre del especialista</h3>
-              <p class="docc-card__role">Cirugía de cadera</p>
+        <div class="team__grid js-docs-track">
+          <article class="doc">
+            <div class="doc__media">
+              <img class="doc__bg" src="../assets/images/BG.svg" alt="" aria-hidden="true">
+              <img class="doc__photo" src="../assets/images/persona-paulo.png" alt="Paulo Andrés Cabrera Rivera">
+            </div>
+            <div class="doc__text">
+              <h3 class="doc__name">
+                <span class="doc__name-given">Paulo Andrés</span>
+                <span class="doc__name-family">Cabrera Rivera</span>
+              </h3>
+              <div class="doc__info">
+                <div class="doc__body">
+                  <p class="doc__title">Cirugía de cadera y rodilla</p>
+                  <p class="doc__role">Reemplazo articular</p>
+                </div>
+                <a href="#" class="doc__cta">Ver perfil
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
             </div>
           </article>
-          <article class="docc-card">
-            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
-            <div class="docc-card__body">
-              <h3 class="docc-card__name">Nombre del especialista</h3>
-              <p class="docc-card__role">Reemplazo articular</p>
+          <article class="doc">
+            <div class="doc__media">
+              <img class="doc__bg" src="../assets/images/BG.svg" alt="" aria-hidden="true">
+              <img class="doc__photo" src="../assets/images/persona-carlos.png" alt="Carlos Fernando Roman Ortega">
+            </div>
+            <div class="doc__text">
+              <h3 class="doc__name">
+                <span class="doc__name-given">Carlos Fernando</span>
+                <span class="doc__name-family">Roman Ortega</span>
+              </h3>
+              <div class="doc__info">
+                <div class="doc__body">
+                  <p class="doc__title">Artroplastia de revisión</p>
+                  <p class="doc__role">Cirugía de cadera compleja</p>
+                </div>
+                <a href="#" class="doc__cta">Ver perfil
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
             </div>
           </article>
-          <article class="docc-card">
-            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
-            <div class="docc-card__body">
-              <h3 class="docc-card__name">Nombre del especialista</h3>
-              <p class="docc-card__role">Artroplastia de revisión</p>
+          <article class="doc">
+            <div class="doc__media">
+              <img class="doc__bg" src="../assets/images/BG.svg" alt="" aria-hidden="true">
+              <img class="doc__photo" src="../assets/images/persona-felipe.png" alt="Felipe Caro Jaramillo">
+            </div>
+            <div class="doc__text">
+              <h3 class="doc__name">
+                <span class="doc__name-given">Felipe Caro</span>
+                <span class="doc__name-family">Jaramillo</span>
+              </h3>
+              <div class="doc__info">
+                <div class="doc__body">
+                  <p class="doc__title">Artroscopia y medicina deportiva</p>
+                  <p class="doc__role">Cirugía mínimamente invasiva</p>
+                </div>
+                <a href="#" class="doc__cta">Ver perfil
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
             </div>
           </article>
-          <article class="docc-card">
-            <div class="docc-card__photo is-placeholder" role="img" aria-label="Foto del especialista (placeholder)"><span class="ph-label">Foto</span></div>
-            <div class="docc-card__body">
-              <h3 class="docc-card__name">Nombre del especialista</h3>
-              <p class="docc-card__role">Medicina deportiva</p>
+          <article class="doc">
+            <div class="doc__media">
+              <img class="doc__bg" src="../assets/images/BG.svg" alt="" aria-hidden="true">
+              <img class="doc__photo" src="../assets/images/persona-bayron.png" alt="Bayron Rafael Guerra Bonadeit">
+            </div>
+            <div class="doc__text">
+              <h3 class="doc__name">
+                <span class="doc__name-given">Bayron Rafael</span>
+                <span class="doc__name-family">Guerra Bonadeit</span>
+              </h3>
+              <div class="doc__info">
+                <div class="doc__body">
+                  <p class="doc__title">Cirugía de preservación articular</p>
+                  <p class="doc__role">Displasia y patología de cadera</p>
+                </div>
+                <a href="#" class="doc__cta">Ver perfil
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
             </div>
           </article>
         </div>
-        <div class="team-c__foot"><a href="#" class="btn-lc btn-lc--outline">Ver directorio completo</a></div>
+        <!-- Controles del carrusel (slide lateral en mobile) -->
+        <div class="team__controls">
+          <button class="team__arrow js-docs-prev" type="button" aria-label="Anterior">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="team__dots js-docs-dots"></div>
+          <button class="team__arrow js-docs-next" type="button" aria-label="Siguiente">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
-    <section class="faq-c">
-      <div class="container-lc faq-c__inner">
-        <aside class="faq-c__aside">
-          <p class="t-subtitle section-head-c__eyebrow">Resolvemos tus dudas</p>
-          <h2 class="section-head-c__title">Preguntas frecuentes</h2>
-          <p class="faq-c__note">¿No encuentras tu respuesta? Escríbenos por WhatsApp o llámanos.</p>
-          <a href="tel:+5716014824445" class="faq-c__phone">601 482 4445</a>
-        </aside>
-        <div class="faq-c__list">
-          <div class="faq-item js-faq">
-            <button type="button" class="faq-item__q" aria-expanded="false">
+    <!-- Figma: FAQ-container 53:344 -->
+    <section class="faq">
+      <div class="faq__inner">
+        <div class="faq__head">
+          <p class="t-subtitle faq__eyebrow">Preguntas frecuentes</p>
+          <h2 class="faq__title">Todo lo que necesitas saber</h2>
+        </div>
+        <div class="faq__list">
+          <div class="faq-item is-open js-faq">
+            <button type="button" class="faq-item__q" aria-expanded="true">
               <span>¿Necesito orden médica para Cirugía de cadera?</span>
-              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-item__a"><p>Sí, la orden debe ser expedida por médico general o especialista relacionado.</p></div>
+            <div class="faq-item__a"><p>Sí, la orden médica debe ser expedida por médico general o especialista relacionado.</p></div>
           </div>
           <div class="faq-item js-faq">
             <button type="button" class="faq-item__q" aria-expanded="false">
               <span>¿Atienden por EPS?</span>
-              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="faq-item__a"><p>Sí, trabajamos con las principales EPS del país.</p></div>
           </div>
           <div class="faq-item js-faq">
             <button type="button" class="faq-item__q" aria-expanded="false">
-              <span>¿Puedo agendar en línea?</span>
-              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>¿Puedo pagar en línea?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-item__a"><p>Sí, en lacardio.org, por teléfono o de forma presencial.</p></div>
+            <div class="faq-item__a"><p>Sí, puedes pagar en línea desde lacardio.org o de forma presencial.</p></div>
           </div>
           <div class="faq-item js-faq">
             <button type="button" class="faq-item__q" aria-expanded="false">
-              <span>¿Cuánto tiempo de recuperación debo esperar?</span>
-              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>¿Cuánto tiempo de recuperación voy a tener?</span>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-item__a"><p>Varía según la cirugía; nuestros protocolos ERAS minimizan la hospitalización.</p></div>
+            <div class="faq-item__a"><p>Varía según la cirugía; nuestros protocolos ERAS minimizan la hospitalización y aceleran la recuperación.</p></div>
           </div>
           <div class="faq-item js-faq">
             <button type="button" class="faq-item__q" aria-expanded="false">
               <span>¿Lo cubre mi EPS?</span>
-              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="faq-item__a"><p>Depende del plan; nuestro equipo te asesora en el proceso de autorización.</p></div>
+            <div class="faq-item__a"><p>Depende de tu plan; nuestro equipo te asesora en el proceso de autorización.</p></div>
           </div>
+        </div>
+        <div class="faq__foot">
+          <div class="faq__foot-text">
+            <p class="faq__foot-title">¿No encuentras tu respuesta?</p>
+            <p class="faq__foot-desc">Nuestro equipo responde en menos de 24 horas hábiles.</p>
+          </div>
+          <a href="#" class="btn-lc btn-lc--outline faq__foot-btn">Contactar asesor</a>
         </div>
       </div>
     </section>
 
     <!-- ===================== CTA FINAL — AGENDA TU CITA ===================== -->
-    <section class="cta-c" id="agenda">
-      <div class="container-lc cta-c__inner">
-        <div class="cta-c__text">
-          <h2 class="cta-c__title">Solicita tu valoración quirúrgica</h2>
-          <p class="cta-c__lead">Da el primer paso para recuperar tu movilidad con el respaldo de LaCardio.</p>
-          <div class="cta-c__actions">
-            <a href="#" class="btn-lc btn-lc--on-accent">Agendar cita médica</a>
-            <a href="tel:+5716014824445" class="btn-lc btn-lc--ghost-white">601 482 4445</a>
+    <!-- Figma: 55:303 -->
+    <section class="cta" id="agenda">
+      <div class="container-lc">
+        <div class="cta__card">
+          <div class="cta__media">
+            <img src="../assets/images/img-cta-bento.jpg" alt="Asesora de LaCardio en consulta">
+          </div>
+          <div class="cta__body">
+            <div class="cta__text">
+              <h2 class="cta__title">Solicita tu valoración quirúrgica</h2>
+              <p class="cta__lead">Da el primer paso para recuperar tu movilidad con el respaldo de LaCardio.</p>
+            </div>
+            <div class="cta__actions">
+              <a href="#" class="btn-lc btn-lc--on-primary">Agendar cita médica</a>
+            </div>
           </div>
         </div>
-        <!-- TODO (dev): reemplazar por imagen real del servicio. -->
-        <div class="cta-c__media is-placeholder" role="img" aria-label="Imagen del servicio (placeholder)"><span class="ph-label">Imagen del servicio</span></div>
       </div>
     </section>
   </main>

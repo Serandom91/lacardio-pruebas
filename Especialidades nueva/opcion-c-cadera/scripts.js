@@ -32,6 +32,10 @@ jQuery(function ($) {
   }
 
   /* ----- FAQ acordeón ----- */
+  /* Inicializa la(s) pregunta(s) que vienen abiertas en el HTML. */
+  $('.js-faq.is-open .faq-item__a').each(function () {
+    this.style.maxHeight = this.scrollHeight + 'px';
+  });
   $('.js-faq .faq-item__q').on('click', function () {
     var $item = $(this).closest('.faq-item');
     var $ans  = $item.find('.faq-item__a');
@@ -51,6 +55,72 @@ jQuery(function ($) {
       $ans.css('max-height', $ans.prop('scrollHeight') + 'px');
     }
   });
+
+  /* ----- Fade-in largo de los pasos cuando entran COMPLETOS al viewport ----- */
+  var flowSteps = document.querySelectorAll('.js-flow-steps .flow-step');
+  if (flowSteps.length && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('.flow').addClass('is-fade');
+    var flowIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        // Visible cuando el paso está casi/totalmente dentro del viewport
+        // (o cuando es más alto que el viewport y ya lo llena).
+        var full = entry.intersectionRatio >= 0.9 ||
+                   (entry.rootBounds && entry.boundingClientRect.height >= entry.rootBounds.height);
+        if (entry.isIntersecting && full) {
+          entry.target.classList.add('is-visible');
+          flowIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: [0.9, 1] });
+    flowSteps.forEach(function (s) { flowIO.observe(s); });
+  }
+
+  /* ----- Carrusel de especialistas (flechas + dots dinámicos + scroll nativo) ----- */
+  var $track = $('.js-docs-track');
+  if ($track.length) {
+    var el = $track.get(0);
+    var $prev = $('.js-docs-prev');
+    var $next = $('.js-docs-next');
+    var $dots = $('.js-docs-dots');
+
+    function cardStep() {
+      var card = el.querySelector('.doc');
+      if (!card) return el.clientWidth;
+      var gap = parseInt(getComputedStyle(el).columnGap || '16', 10) || 16;
+      return card.offsetWidth + gap;
+    }
+    function activeIndex() {
+      return Math.round(el.scrollLeft / cardStep());
+    }
+
+    /* Un dot por card; click navega a esa card. */
+    var $docs = $track.find('.doc');
+    $docs.each(function (i) {
+      $('<button>', {
+        type: 'button',
+        'class': 'team__dot',
+        'aria-label': 'Ir a la tarjeta ' + (i + 1)
+      })
+        .on('click', function () { el.scrollTo({ left: i * cardStep(), behavior: 'smooth' }); })
+        .appendTo($dots);
+    });
+    var $dotEls = $dots.children();
+
+    function syncControls() {
+      var maxScroll = el.scrollWidth - el.clientWidth;
+      $prev.prop('disabled', el.scrollLeft <= 1);
+      $next.prop('disabled', el.scrollLeft >= maxScroll - 1);
+      var idx = activeIndex();
+      $dotEls.each(function (i) { $(this).toggleClass('is-active', i === idx); });
+    }
+    $track.on('scroll', syncControls);
+    $(window).on('resize', syncControls);
+    syncControls();
+
+    $next.on('click', function () { el.scrollBy({ left:  cardStep(), behavior: 'smooth' }); });
+    $prev.on('click', function () { el.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
+  }
 
   /* =======================================================================
      CONEXIÓN BACKEND (dev WordPress)
